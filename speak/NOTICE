@@ -1,6 +1,15 @@
+speak
+Copyright (C) 2026 Jonas Danila
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+It comes WITHOUT ANY WARRANTY. See LICENSE.
+
 speak contains or links:
 
 eSpeak NG            GPL-3.0-or-later   https://github.com/espeak-ng/espeak-ng
+                     changed in December 2026: espeak/letters.patch
 Piper                GPL-3.0-or-later   https://github.com/OHF-Voice/piper1-gpl
                      the order of sounds for its voices, tables in sounds/, patches of eSpeak NG
 ONNX Runtime         MIT                https://github.com/microsoft/onnxruntime
