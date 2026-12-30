@@ -66,7 +66,22 @@ Recordings in which something was heard:
 
 What tinyasr heard in music was in hip-hop and pop only. Whisper made up phrases such as "Thank you for watching!".
 
-@SPEED@
+## Time and memory
+
+30 phrases in English (9 s on average) and 30 in Russian (11.5 s), whole phrases, nothing else running. Median seconds until the text is there:
+
+| | half a core | one core | four cores | Memory at most |
+| --- | ---: | ---: | ---: | ---: |
+| tinyasr, en | 0.64 | 0.32 | 0.20 | 88 MiB |
+| tinyasr, ru | 0.78 | 0.42 | 0.23 | 111 MiB |
+| Whisper small, en | 10.8 | 5.3 | 1.9 | 1125 MiB |
+| Whisper small, ru | 13.2 | 6.5 | 2.3 | the same |
+
+- Memory of Whisper is that of the whole container of Speaches at its peak with four cores; about 560 to 580 MiB of it stay taken.
+- Without AVX2 one core needs about 1.4 times as long.
+- Live words cost far more: about half a core while somebody speaks. One core keeps up with one speaker, half a core just so, with steps of up to 2 s. The first words come 1.0 to 2.2 s after the start of a recording, its silence included.
+- The image itself on one core, 768 MiB allowed: the socket is there after 0.6 s, the first phrase takes about 0.5 s more for loading. 10 MiB before the first phrase, 60 MiB afterwards, 101 MiB at most, also when languages of three models follow each other. The image is 3 MB.
+
 ## Review of the engine
 
 Read by us at the pinned commit; about 16,900 lines, no dependencies.
@@ -74,7 +89,8 @@ Read by us at the pinned commit; about 16,900 lines, no dependencies.
 - **Files and network:** no network, no other programs. It opens only files whose path it is given; we give it bytes that were checked against the manifest. On arm64 it reads from `/proc` and `/sys` which cores it may use, and everywhere a few variables that choose kernels.
 - **Unsafe code:** in the kernels for matrices (`kernels.rs`, `lid/gemm.rs`), the pool of threads (`par.rs`) and the C interface, which is not built here. The kernels we read check the lengths with `assert!`, also in release builds, before they touch memory. This was a reading, not a proof.
 - **Hostile sound:** 758 random inputs with broken numbers, clicks and cuts: no crash and no fault of memory. Not-a-number values can make it several times slower; they cannot come through our socket, which takes whole numbers.
-- **Broken models:** 8,591 changed files of models, speech finder and language finder: refused, or run with nonsense. No fault of memory. 51 stopped in an integer overflow that our build checks for; the runner answers `internal` and goes on. The reader checks every size against the file. Models outside the manifest are never loaded.
+- **Broken models:** 8,591 changed files of models, speech finder and language finder: refused, or run with nonsense. No fault of memory. 51 of them ran into an integer overflow. The reader checks every size against the file. Models outside the manifest are never loaded.
+- **Overflow checks:** they are on for our code and off for the engine, as its author builds it. On arm64 with matrix instructions (Apple M2 and later in a virtual machine, newer servers) the engine subtracts below zero on the way to a right result, and with the checks every recognition failed. `make test` runs those kernels too when the processor has them.
 - **Data:** by its author trained mainly on YODAS v3, videos published under Creative Commons. Whether single videos carried the right licence nobody can check. The code of the training and a full list of the data are not published.
 
-Both were tried on x86-64 with AddressSanitizer and all assertions, on the kernels for AVX2, AVX and SSE2 (the last two with few inputs). The kernels for AVX-512, VNNI and arm64 were not. The arm64 program was only started under emulation, not on a real processor.
+Both were tried with AddressSanitizer: on x86-64 with the kernels for AVX2, AVX and SSE2 and all assertions, and again without the overflow checks (8,261 changed files, 310 sounds); on an Apple M3 with the kernels `i8mm`, `dot` and `neon` (282 sounds, 593 models). The kernels for AVX-512 and VNNI were not tried. The arm64 program for Linux ran only under emulation; the same code passed its tests on the Apple M3.
