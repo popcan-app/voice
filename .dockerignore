@@ -1,5 +1,7 @@
 target
 dist
 .git
+samples
+speak/target
 models/*
-!models/recognize.json
+!models/*.json
