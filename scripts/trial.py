@@ -123,7 +123,8 @@ def main():
         ({"text": "a", "speed": 99}, "request"), ({"text": "a", "other": 1}, "request"), ({"text": " "}, "empty"), ({"text": "a" * 8001}, "length"),
         ({"text": "a", "voice": "../../etc/passwd"}, "voice"), ({"text": "สวัสดีครับ"}, "language"), ({"text": "a", "language": "zz"}, "language"),
     ]:
-        check(speak(raw)[0].get("error") == code, f"speak refuses {str(raw)[:40]!r} with {code}")
+        got = speak(raw)[0].get("error")
+        check(got == code, f"speak refuses {str(raw)[:40]!r} with {code}: {got}")
     for text in ["\u0000\u0001<en></en>{}%s%n", "🙂🙂🙂", "a" * 600, "\u202e\ufeff" + "́" * 500, "1" * 600, "-" * 7000 + ".", "<ru>" * 500]:
         for voice in [p.name[: -len(".voice.json")] for p in sorted(MODELS.glob("*.voice.json"))][:: max(1, len(cards) // 4)]:
             head, sound, end, spent = speak({"text": text, "voice": voice})

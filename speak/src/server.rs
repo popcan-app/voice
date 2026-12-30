@@ -77,8 +77,11 @@ pub fn serve(listener: UnixListener, root: PathBuf, loader: Box<dyn Loader>, lim
                 }
             }
             let leave = Leave(s);
-            answer(stream, &leave.0);
-            give_back();
+            let spoke = answer(stream, &leave.0);
+            drop(leave);
+            if spoke {
+                give_back();
+            }
         });
     }
 }
@@ -113,15 +116,15 @@ fn ready(listener: &UnixListener, shared: &Shared) -> Result<bool> {
     }
 }
 
-fn answer(mut stream: UnixStream, shared: &Shared) {
+fn answer(mut stream: UnixStream, shared: &Shared) -> bool {
     let outcome =
         catch_unwind(AssertUnwindSafe(|| read_request(&mut stream).and_then(|r| respond(&mut stream, shared, r))))
             .unwrap_or_else(|_| Err("the request failed".into()));
-    if let Err(e) = outcome {
-        eprintln!("speak: {}: {}", e.code, e.message);
-        let _ = write_head(&mut stream, &Head::from(e));
-        part(&mut stream);
-    }
+    let Err(e) = outcome else { return true };
+    eprintln!("speak: {}: {}", e.code, e.message);
+    let _ = write_head(&mut stream, &Head::from(e));
+    part(&mut stream);
+    false
 }
 
 fn part(stream: &mut UnixStream) {
