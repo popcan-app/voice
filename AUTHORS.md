@@ -2,7 +2,7 @@
 
 This repository is a thin shell. What makes it hear and speak was made by the people below, who gave years of work away for everybody to use. We are grateful to each of them. If something here works well, the praise is theirs; if it does not, the fault is probably ours.
 
-If you are one of them and we got your name, link or licence wrong, or you want to be named differently, please open an issue. We will correct it at once.
+If you are one of them and we got your name, link or licence wrong, or you want to be named differently, please open an issue. We will correct it at once. The same if you do not want your voice here: we will take it out.
 
 ## What runs in the program that hears
 
@@ -205,7 +205,7 @@ Every Piper voice was trained by Michael Hansen or by the people its model card 
 | Cassia Valentini-Botinhao and Junichi Yamagishi, University of Edinburgh, CSTR | English | `en_GB-alba-medium` | CC-BY-4.0 | https://datashare.ed.ac.uk/handle/10283/3270 |
 | University of Tartu | Estonian | `et_EE-news-medium` | CC-BY-4.0 | https://metashare.ut.ee/repository/browse/speech-corpus-of-estonian-news-sentences/37b7c5d6a0d411eebb4773db10791bcfb0c0cf788d2d4030bfaf2f2e6e55dd8d/ |
 | VAIS | Vietnamese | `vi_VN-vais1000-medium` | CC-BY-4.0 | https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus |
-| Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation | Bulgarian, Chinese, Czech, Dutch, English, German, Hungarian, Italian, Nepali, Polish, Portuguese, Romanian, Russian, Slovak, Spanish | `bg_BG-dimitar-medium`, `zh_CN-chaowen-medium`, `cs_CZ-jirka-medium`, `nl_NL-ronnie-medium`, `nl_BE-flemishguy-medium`, `nl_NL-alex-medium`, `nl_BE-nathalie-medium`, `nl_NL-pim-medium`, `en_US-joe-medium`, `de_DE-kerstin-medium`, `hu_HU-berta-medium`, `hu_HU-imre-medium`, `hu_HU-anna-medium`, `it_IT-paola-medium`, `ne_NP-chitwan-medium`, `pl_PL-gosia-medium`, `pl_PL-darkman-medium`, `pt_BR-faber-medium`, `pt_PT-tugao-medium`, `pt_BR-cadu-medium`, `pt_BR-jeff-medium`, `ro_RO-mihai-medium`, `ru_RU-dmitri-medium`, `ru_RU-denis-medium`, `sk_SK-lili-medium`, `es_ES-davefx-medium` | CC0-1.0 | https://github.com/OHF-Voice/voice-datasets |
+| Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation | Bulgarian, Chinese, Dutch, English, German, Hungarian, Italian, Nepali, Polish, Portuguese, Romanian, Russian, Slovak, Spanish | `bg_BG-dimitar-medium`, `zh_CN-chaowen-medium`, `nl_NL-ronnie-medium`, `nl_BE-flemishguy-medium`, `nl_NL-alex-medium`, `nl_BE-nathalie-medium`, `nl_NL-pim-medium`, `en_US-joe-medium`, `de_DE-kerstin-medium`, `hu_HU-berta-medium`, `hu_HU-imre-medium`, `hu_HU-anna-medium`, `it_IT-paola-medium`, `ne_NP-chitwan-medium`, `pl_PL-gosia-medium`, `pl_PL-darkman-medium`, `pt_BR-faber-medium`, `pt_PT-tugao-medium`, `pt_BR-cadu-medium`, `pt_BR-jeff-medium`, `ro_RO-mihai-medium`, `ru_RU-dmitri-medium`, `ru_RU-denis-medium`, `sk_SK-lili-medium`, `es_ES-davefx-medium` | CC0-1.0 | https://github.com/OHF-Voice/voice-datasets |
 
 Most of these voices did not start from nothing. They were tuned from one of two others:
 

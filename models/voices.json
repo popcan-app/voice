@@ -497,37 +497,6 @@
    ]
   },
   {
-   "name": "cs_CZ-jirka-medium",
-   "engine": "piper",
-   "language": "cs",
-   "region": "CZ",
-   "voice": "Jirka",
-   "licence": "CC0-1.0",
-   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
-   "link": "https://github.com/OHF-Voice/voice-datasets",
-   "tuned_from": "hifi_tts_92",
-   "files": [
-    {
-     "file": "cs_CZ-jirka-medium.onnx",
-     "from": "cs/cs_CZ/jirka/medium/cs_CZ-jirka-medium.onnx",
-     "bytes": 63221984,
-     "sha256": "9bc0b76bb8f26e1d542bf7ed2ce8a6c764605a5f6edcc7663bd637d0b684c5d9"
-    },
-    {
-     "file": "cs_CZ-jirka-medium.onnx.json",
-     "from": "cs/cs_CZ/jirka/medium/cs_CZ-jirka-medium.onnx.json",
-     "bytes": 6154,
-     "sha256": "0f3e02a631b1c17b4d6bb2fda7f113d5d52788c6494884f4e376b4b6f50cea1e"
-    },
-    {
-     "file": "cs_CZ-jirka-medium.MODEL_CARD.md",
-     "from": "cs/cs_CZ/jirka/medium/MODEL_CARD",
-     "bytes": 459,
-     "sha256": "c78a2da422eef121685d066d7c3b0ad1ce28394ba279dbd7b8c2e02b6e6ac74d"
-    }
-   ]
-  },
-  {
    "name": "nl_NL-ronnie-medium",
    "engine": "piper",
    "language": "nl",
