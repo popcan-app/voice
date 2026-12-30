@@ -59,6 +59,10 @@ This is how we read the licences, not legal advice.
 
 To leave a model out, remove its entry from `models/voices.json` and its files from `samples/`, and run `make list`. All voices of Supertonic are one entry.
 
+## Security
+
+Sound, text and models are treated as hostile: `docs/PROTOCOL.md` has every limit. Report a vulnerability with the private report form of the Security tab, never in a public issue.
+
 ## Build
 
 `make check` runs everything; it needs Rust, Python 3 and Git. With `VOICE_MODELS` set to a folder that has `en-ru-uk`, `silero_vad` and `tinylid`, the tests with real speech run too; without it they are skipped. `make image` builds the container, `make trial` speaks and listens in a running one, `make source` packs the source of `speak`.
