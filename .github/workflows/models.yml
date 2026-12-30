@@ -1,0 +1,28 @@
+name: models
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: models
+
+jobs:
+  copy:
+    name: copy the models we may host
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: write
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view models-1 > /dev/null || gh release create models-1 --latest=false --title models-1 --notes "" AUTHORS.md LICENSE THIRD-PARTY
+          python3 -I scripts/copy.py models-1
