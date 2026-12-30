@@ -10,7 +10,8 @@ git archive HEAD speak scripts/espeak.sh scripts/speak.sh scripts/runtime.sh Doc
 sh scripts/espeak.sh source "$top/espeak-ng"
 rm -rf "$top/espeak-ng/.git"
 mkdir -p "$top/speak/.cargo"
-(cd "$top/speak" && cargo vendor --quiet --locked vendor > .cargo/config.toml)
+(cd "$top/speak" && cargo vendor --locked vendor > .cargo/config.toml 2> /dev/null)
+(cd "$top/speak" && CARGO_HOME="$work/empty" cargo metadata --locked --offline --features espeak --format-version 1 > /dev/null)
 cat > "$top/README" <<'T'
 The complete source of the program speak and of eSpeak NG, which it links. GPL-3.0-or-later, see speak/LICENSE.
 The corrections in speak/espeak/letters.patch are applied already. To build for amd64 (or arm64):
