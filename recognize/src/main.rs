@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 use std::io::{Read, Write};
+use std::os::fd::AsFd;
 use std::os::unix::fs::{FileTypeExt, PermissionsExt};
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -18,6 +19,7 @@ use voice_recognize::wire::{Code, Reply, Request, Start, read_reply, write_reply
 
 const USAGE: &str = "voice-recognize serve --socket PATH --models DIR [--manifest FILE] [--mode 600] [--threads N] [--keep 1] [--peers 4]
                       [--idle 300] [--silent 30] [--longest 120] [--stuck 60]
+                      PATH - takes the listening socket from the standard input
 voice-recognize check --models DIR [--manifest FILE]
 voice-recognize ask --socket PATH [--language L | --among L,L] [--rate 16000] [--partial] [--paced] [--hints W,W] FILE";
 
@@ -90,6 +92,9 @@ fn main() -> ExitCode {
 }
 
 fn listen(socket: &Path, mode: u32) -> Result<UnixListener, Fail> {
+    if socket == Path::new("-") {
+        return Ok(std::io::stdin().as_fd().try_clone_to_owned()?.into());
+    }
     match std::fs::symlink_metadata(socket) {
         Ok(m) if m.file_type().is_socket() => std::fs::remove_file(socket)?,
         Ok(_) => return Err("the path of the socket is taken by something else".into()),
@@ -123,7 +128,9 @@ fn serve(mut a: Args) -> Result<(), Fail> {
             match w.verdict(Instant::now()) {
                 Verdict::Go => {}
                 Verdict::Idle => {
-                    let _ = std::fs::remove_file(&socket);
+                    if socket != Path::new("-") {
+                        let _ = std::fs::remove_file(&socket);
+                    }
                     std::process::exit(0);
                 }
                 Verdict::Stuck => {
