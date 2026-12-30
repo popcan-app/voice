@@ -181,3 +181,14 @@ fn ends_when_idle() {
     p.server.take().unwrap().join().unwrap().unwrap();
     assert!(start.elapsed() < Duration::from_secs(2));
 }
+
+#[test]
+fn a_long_run_of_signs_takes_no_time() {
+    let start = Instant::now();
+    for language in ["no", "ru", "en"] {
+        for s in speak::split::sentences(&("a".to_string() + &"-".repeat(7000))) {
+            speak::numbers::spell(&s, language);
+        }
+    }
+    assert!(start.elapsed() < Duration::from_secs(10), "{:?}", start.elapsed());
+}

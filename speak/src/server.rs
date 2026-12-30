@@ -184,7 +184,8 @@ fn respond(stream: &mut UnixStream, shared: &Shared, r: Request) -> Result<()> {
     let most = (shared.limits.seconds * rate as f32) as usize;
     let (mut sent, mut gone, mut full) = (0usize, false, false);
     let mut trouble: Option<Fail> = None;
-    for s in split::sentences(&numbers::spell(&r.text, &voice.card.language)) {
+    let spelled = split::sentences(&r.text).into_iter().map(|s| numbers::spell(&s, &voice.card.language));
+    for s in spelled.flat_map(|s| split::sentences(&s)) {
         let done = catch_unwind(AssertUnwindSafe(|| {
             engine.say(&s, r.speed, &mut |samples| {
                 full = sent + samples.len() > most;
