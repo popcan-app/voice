@@ -1,16 +1,21 @@
 FORMULA_DIR ?= ../formula
 
-.PHONY: check test speak vendor licences list-check list image trial source formula
+.PHONY: check test browser speak vendor licences list-check list image trial source formula
 
 check: vendor licences list-check formula speak
-	cargo fmt --check
+	cargo fmt --all --check
 	cargo clippy --all-targets --locked -- -D warnings
-	$(MAKE) test
+	$(MAKE) test browser
 
 test:
 	cargo test --locked
 	TINYASR_KERNEL=i8mm cargo test --locked --test serve
 	TINYASR_KERNEL=neon cargo test --locked --test serve
+
+browser:
+	RUSTFLAGS="-C target-feature=+simd128" cargo clippy -p voice-browser --target wasm32-unknown-unknown --locked -- -D warnings
+	sh scripts/browser.sh dist/browser
+	BROWSER_FILES="$(CURDIR)/dist/browser" node --test browser/test/node.test.mjs
 
 speak:
 	cd speak && cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked
