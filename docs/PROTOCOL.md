@@ -11,7 +11,7 @@ The permissions of the sockets (`--mode`, 660) and of their folder are the only 
 
 ## Life
 
-1. `voice` runs first and opens both sockets. Nothing else runs yet; it takes about 1 MB.
+1. `voice` runs first and opens both sockets. Nothing else runs yet; it takes less than 1 MB.
 2. When somebody connects, it starts the program behind that socket and hands the open socket over. The connection waits meanwhile, so the client does nothing special.
 3. A program ends after `--idle` seconds without a connection and gives its memory back. `voice` keeps the socket and starts the program again for the next connection.
 4. When the last program has ended because it was idle, or nobody came for `--idle` seconds, `voice` removes both sockets and ends with 0, and the container stops. `--idle 0` keeps everything running.
