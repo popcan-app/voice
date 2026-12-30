@@ -31,9 +31,12 @@ impl Loader for Engines {
             Kind::Piper => {
                 Ok(Box::new(speak::vits::Vits::load(&self.environment()?, voice, &self.espeak, self.threads)?))
             }
-            Kind::Supertonic => {
-                Ok(Box::new(speak::supertonic::Supertonic::load(&self.environment()?, voice, self.threads, self.steps)?))
-            }
+            Kind::Supertonic => Ok(Box::new(speak::supertonic::Supertonic::load(
+                &self.environment()?,
+                voice,
+                self.threads,
+                self.steps,
+            )?)),
         }
     }
 }
@@ -41,7 +44,13 @@ impl Loader for Engines {
 fn run() -> Result<()> {
     let mut args = std::env::args().skip(1);
     let (mut socket, mut voices) = (None, None);
-    let mut engines = Engines { threads: 0, steps: 8, runtime: "lib/libonnxruntime.so".into(), environment: Mutex::new(None), espeak: "espeak-ng-data".into() };
+    let mut engines = Engines {
+        threads: 0,
+        steps: 8,
+        runtime: "lib/libonnxruntime.so".into(),
+        environment: Mutex::new(None),
+        espeak: "espeak-ng-data".into(),
+    };
     let mut limits = server::Limits::default();
     while let Some(name) = args.next() {
         let value = args.next().ok_or(format!("{name} needs a value"))?;

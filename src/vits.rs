@@ -10,7 +10,10 @@ use unicode_normalization::UnicodeNormalization;
 
 enum Reader {
     #[cfg(feature = "espeak")]
-    Espeak { voice: String, clusters: Vec<String> },
+    Espeak {
+        voice: String,
+        clusters: Vec<String>,
+    },
     Pinyin(Pinyin),
     Rules(Rules),
 }

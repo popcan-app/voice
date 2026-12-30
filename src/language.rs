@@ -139,6 +139,7 @@ fn choose(text: &str, able: &[&str], prefer: &[String]) -> Option<String> {
     match (guess, named, liked) {
         (Some(g), Some(l), _) if g.is_reliable() && (l == "en" || !unknown) => Some(l.into()),
         (_, _, Some(l)) => Some(l.clone()),
+        (_, _, None) if !prefer.is_empty() && able.contains(&"en") => Some("en".into()),
         (_, Some(l), None) => Some(l.into()),
         _ => Some(able[0].into()),
     }
@@ -172,6 +173,7 @@ mod tests {
     #[test]
     fn unsure_text_takes_the_preferred_language() {
         assert_eq!(at("OK", &["de", "en", "fr"], &["fr"]).as_deref(), Some("fr"));
+        assert_eq!(at("OK", &["hu", "en", "uk"], &["uk"]).as_deref(), Some("en"));
         assert_eq!(at("12:30", &["de", "en"], &["de"]).as_deref(), Some("de"));
         let basque = "Kaixo! Zure ahots berria naiz. Egun ona izan!";
         assert_eq!(at(basque, &["en", "es", "eu"], &["eu"]).as_deref(), Some("eu"));

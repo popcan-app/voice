@@ -37,7 +37,9 @@ impl Pinyin {
             };
             let mut before = i.checked_sub(1).map(|p| text[p]);
             for (k, s) in syllables.iter().enumerate() {
-                let next = syllables.get(k + 1).or_else(|| text.get(i + n..i + n + 1).and_then(|c| self.table.get(c)).and_then(|p| p.first()));
+                let next = syllables
+                    .get(k + 1)
+                    .or_else(|| text.get(i + n..i + n + 1).and_then(|c| self.table.get(c)).and_then(|p| p.first()));
                 let tone = turned(text[i + k], before, s, next.and_then(|s| s.chars().last()));
                 before = Some(text[i + k]);
                 let base = &s[..s.len() - 1];
@@ -93,7 +95,11 @@ fn chinese_number(digits: &str) -> String {
             group = false;
         }
     }
-    if out.is_empty() { "零".into() } else { out }
+    if out.is_empty() {
+        "零".into()
+    } else {
+        out
+    }
 }
 
 pub fn chinese_numbers(text: &str) -> String {

@@ -134,7 +134,11 @@ mod tests {
     #[test]
     fn spells_numbers() {
         for (l, text, want) in [
-            ("lt", "Kaina 1 250 €, nuolaida 15 %.", "Kaina tūkstantis du šimtai penkiasdešimt eurų, nuolaida penkiolika procentų."),
+            (
+                "lt",
+                "Kaina 1 250 €, nuolaida 15 %.",
+                "Kaina tūkstantis du šimtai penkiasdešimt eurų, nuolaida penkiolika procentų.",
+            ),
             ("lt", "Šiandien −5 °C, 3,5 m", "Šiandien minus penki laipsnių, trys kablelis penki m"),
             ("lt", "Kodas 4071.", "Kodas keturi tūkstančiai septyniasdešimt vienas."),
             ("lt", "2026-12-25", "du tūkstančiai dvidešimt šeši dvylika dvidešimt penki"),

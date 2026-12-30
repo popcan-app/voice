@@ -27,9 +27,12 @@ fn text(s: &str) -> Result<CString> {
 pub fn start(data: &Path) -> Result<()> {
     static STARTED: OnceLock<bool> = OnceLock::new();
     let path = text(data.to_str().unwrap_or_default())?;
-    let ok = STARTED
-        .get_or_init(|| unsafe { espeak_Initialize(SYNCHRONOUS, 0, path.as_ptr(), DONT_EXIT) } > 0);
-    if *ok { Ok(()) } else { Err("espeak-ng does not start".into()) }
+    let ok = STARTED.get_or_init(|| unsafe { espeak_Initialize(SYNCHRONOUS, 0, path.as_ptr(), DONT_EXIT) } > 0);
+    if *ok {
+        Ok(())
+    } else {
+        Err("espeak-ng does not start".into())
+    }
 }
 
 pub fn sounds(sentence: &str, voice: &str) -> Result<String> {
