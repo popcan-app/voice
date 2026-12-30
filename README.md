@@ -33,7 +33,7 @@ more line follows, `{}` or `{"error": "..."}`. A client that hangs up stops the 
 
 Errors a caller should know: `no voice for this language`, `no such voice`, `busy`, `the text is too long`.
 
-Limits: 8000 characters, 64 KiB a request, 8 requests at a time, 15 minutes of sound, 5 s to send, 30 s to read.
+Limits: 8000 characters, 64 KiB a request, 8 requests at a time, 15 minutes of sound, 10 s to send, 30 s to read.
 
 ## Build
 

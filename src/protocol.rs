@@ -1,9 +1,11 @@
 use crate::Result;
 use serde::{Deserialize, Serialize};
 use std::io::{Read, Write};
+use std::time::{Duration, Instant};
 
 pub const LONGEST_REQUEST: u64 = 64 * 1024;
 pub const LONGEST_TEXT: usize = 8000;
+const LONGEST_WAIT: Duration = Duration::from_secs(10);
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -39,9 +41,17 @@ pub struct Head {
 }
 
 pub fn read_request(from: &mut dyn Read) -> Result<Request> {
+    read_within(from, LONGEST_WAIT)
+}
+
+fn read_within(from: &mut dyn Read, longest: Duration) -> Result<Request> {
     let mut line = Vec::new();
     let mut buf = [0u8; 4096];
+    let start = Instant::now();
     loop {
+        if start.elapsed() > longest {
+            return Err("the request did not arrive in time".into());
+        }
         let n = from.read(&mut buf).map_err(|_| "the request did not arrive in time".to_string())?;
         if n == 0 {
             return Err("the request has no end".into());
@@ -114,6 +124,21 @@ mod tests {
         }
         assert!(read(&format!("{{\"text\":\"{}\"}}\n", "a".repeat(LONGEST_TEXT + 1))).is_err());
         assert!(read(&"a".repeat(LONGEST_REQUEST as usize + 5000)).is_err());
+    }
+
+    #[test]
+    fn a_request_that_trickles_in_is_cut_off() {
+        struct Slow;
+        impl Read for Slow {
+            fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+                std::thread::sleep(Duration::from_millis(20));
+                buf[0] = b'a';
+                Ok(1)
+            }
+        }
+        let start = Instant::now();
+        assert!(read_within(&mut Slow, Duration::from_millis(100)).is_err());
+        assert!(start.elapsed() < Duration::from_secs(2));
     }
 
     #[test]
