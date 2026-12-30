@@ -1,0 +1,2541 @@
+{
+ "format": 1,
+ "repositories": {
+  "piper": {
+   "url": "https://huggingface.co/rhasspy/piper-voices",
+   "revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+   "ours": true
+  },
+  "supertonic": {
+   "url": "https://huggingface.co/supertone-oss-archive/supertonic-3",
+   "revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+   "ours": false
+  }
+ },
+ "bases": {
+  "hifi_tts_92": {
+   "author": "NVIDIA, reader Cori Samuel (LibriVox)",
+   "licence": "CC-BY-4.0",
+   "link": "https://www.openslr.org/109/"
+  },
+  "rdh": {
+   "author": "r-dh",
+   "licence": "CC0-1.0",
+   "link": "https://github.com/r-dh/dutch-vl-tts"
+  }
+ },
+ "models": [
+  {
+   "name": "supertonic",
+   "engine": "supertonic",
+   "languages": [
+    "ar",
+    "bg",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "en",
+    "es",
+    "et",
+    "fi",
+    "fr",
+    "hi",
+    "hr",
+    "hu",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "lt",
+    "lv",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sk",
+    "sl",
+    "sv",
+    "tr",
+    "uk",
+    "vi"
+   ],
+   "second_in": [
+    "vi"
+   ],
+   "styles": {
+    "F1": "Female 1",
+    "F2": "Female 2",
+    "F3": "Female 3",
+    "F4": "Female 4",
+    "F5": "Female 5",
+    "M1": "Male 1",
+    "M2": "Male 2",
+    "M3": "Male 3",
+    "M4": "Male 4",
+    "M5": "Male 5"
+   },
+   "licence": "OpenRAIL-M",
+   "author": "Supertone Inc.",
+   "link": "https://huggingface.co/supertone-oss-archive/supertonic-3",
+   "terms": "OpenRAIL-M",
+   "files": [
+    {
+     "file": "supertonic/duration_predictor.onnx",
+     "from": "onnx/duration_predictor.onnx",
+     "bytes": 3700147,
+     "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db"
+    },
+    {
+     "file": "supertonic/text_encoder.onnx",
+     "from": "onnx/text_encoder.onnx",
+     "bytes": 36416150,
+     "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff"
+    },
+    {
+     "file": "supertonic/tts.json",
+     "from": "onnx/tts.json",
+     "bytes": 8253,
+     "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09"
+    },
+    {
+     "file": "supertonic/unicode_indexer.json",
+     "from": "onnx/unicode_indexer.json",
+     "bytes": 277676,
+     "sha256": "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f"
+    },
+    {
+     "file": "supertonic/vector_estimator.onnx",
+     "from": "onnx/vector_estimator.onnx",
+     "bytes": 256534781,
+     "sha256": "883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c"
+    },
+    {
+     "file": "supertonic/vocoder.onnx",
+     "from": "onnx/vocoder.onnx",
+     "bytes": 101424195,
+     "sha256": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba"
+    },
+    {
+     "file": "supertonic/F1.json",
+     "from": "voice_styles/F1.json",
+     "bytes": 292046,
+     "sha256": "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2"
+    },
+    {
+     "file": "supertonic/F2.json",
+     "from": "voice_styles/F2.json",
+     "bytes": 292423,
+     "sha256": "7c722c6a72707b1a77f035d67f0d1351ba187738e06f7683e8c72b1df3477fc6"
+    },
+    {
+     "file": "supertonic/F3.json",
+     "from": "voice_styles/F3.json",
+     "bytes": 290794,
+     "sha256": "12f6ef2573baa2defa1128069cb59f203e3ab67c92af77b42df8a0e3a2f7c6ab"
+    },
+    {
+     "file": "supertonic/F4.json",
+     "from": "voice_styles/F4.json",
+     "bytes": 291808,
+     "sha256": "c2fa764c1225a76dfc3e2c73e8aa4f70d9ee48793860eb34c295fff01c2e032b"
+    },
+    {
+     "file": "supertonic/F5.json",
+     "from": "voice_styles/F5.json",
+     "bytes": 291479,
+     "sha256": "45966e73316415626cf41a7d1c6f3b4c70dbc1ba2bee5c1978ef0ce33244fc8d"
+    },
+    {
+     "file": "supertonic/M1.json",
+     "from": "voice_styles/M1.json",
+     "bytes": 291748,
+     "sha256": "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b"
+    },
+    {
+     "file": "supertonic/M2.json",
+     "from": "voice_styles/M2.json",
+     "bytes": 292055,
+     "sha256": "b76cbf62bac707c710cf0ae5aba5e31eea1a6339a9734bfae33ab98499534a50"
+    },
+    {
+     "file": "supertonic/M3.json",
+     "from": "voice_styles/M3.json",
+     "bytes": 290198,
+     "sha256": "ea1ac35ccb91b0d7ecad533a2fbd0eec10c91513d8951e3b25fbba99954e159b"
+    },
+    {
+     "file": "supertonic/M4.json",
+     "from": "voice_styles/M4.json",
+     "bytes": 291522,
+     "sha256": "ca8eefad4fcd989c9379032ff3e50738adc547eeb5e221b82593a6d7b3bac303"
+    },
+    {
+     "file": "supertonic/M5.json",
+     "from": "voice_styles/M5.json",
+     "bytes": 291469,
+     "sha256": "dd22b92740314321f8ae11c5e87f8dd60d060f15dd3a632b5adf77f471f77af2"
+    },
+    {
+     "file": "supertonic/LICENSE",
+     "from": "LICENSE",
+     "bytes": 15007,
+     "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f"
+    }
+   ]
+  },
+  {
+   "name": "af_ZA-google-medium",
+   "engine": "piper",
+   "language": "af",
+   "region": "ZA",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google and North-West University",
+   "link": "https://openslr.org/32/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "af_ZA-google-medium.onnx",
+     "from": "af/af_ZA/google/medium/af_ZA-google-medium.onnx",
+     "bytes": 76768179,
+     "sha256": "ba17e4a57f2f4a9da5947bc0066c461d2684a36d4085faf63c434ae8ce8ff795"
+    },
+    {
+     "file": "af_ZA-google-medium.onnx.json",
+     "from": "af/af_ZA/google/medium/af_ZA-google-medium.onnx.json",
+     "bytes": 6605,
+     "sha256": "afa86761f3c6738bea27e20fa8174df0ce1f021b5a8d3504d9358880b1f53155"
+    },
+    {
+     "file": "af_ZA-google-medium.MODEL_CARD.md",
+     "from": "af/af_ZA/google/medium/MODEL_CARD",
+     "bytes": 566,
+     "sha256": "a9823fd99c1326b821e94fe4e0c50e4de3b631e5f07bc5550eee5193cbea492e"
+    }
+   ]
+  },
+  {
+   "name": "ar_JO-clartts-medium",
+   "engine": "piper",
+   "language": "ar",
+   "region": "JO",
+   "voice": "Clartts",
+   "licence": "CC-BY-4.0",
+   "author": "ClArTTS, MBZUAI",
+   "link": "https://www.clartts.com/",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "ar_JO-clartts-medium.onnx",
+     "from": "ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09"
+    },
+    {
+     "file": "ar_JO-clartts-medium.onnx.json",
+     "from": "ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx.json",
+     "bytes": 6064,
+     "sha256": "45a33261eefcb92547bda8a2dd3b3071dc3be1b55a9bdaed266a0dd2deb189bd"
+    },
+    {
+     "file": "ar_JO-clartts-medium.MODEL_CARD.md",
+     "from": "ar/ar_JO/clartts/medium/MODEL_CARD",
+     "bytes": 546,
+     "sha256": "68b981cddd95b10f36f71ae395d7c6210d844111073fee309381e1ed023ac1f7"
+    }
+   ]
+  },
+  {
+   "name": "as_IN-rasa_female-medium",
+   "engine": "piper",
+   "language": "as",
+   "region": "IN",
+   "voice": "Rasa Female",
+   "licence": "CC-BY-4.0",
+   "author": "AI4Bharat",
+   "link": "https://huggingface.co/datasets/ai4bharat/Rasa",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "as_IN-rasa_female-medium.onnx",
+     "from": "as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "622d098de7dd80b806fb637a24047744b82db2d6c6af03204fc218e348b69ea7"
+    },
+    {
+     "file": "as_IN-rasa_female-medium.onnx.json",
+     "from": "as/as_IN/rasa_female/medium/as_IN-rasa_female-medium.onnx.json",
+     "bytes": 6186,
+     "sha256": "d066d51aa23c94e2e5d62865f513b84a9c2f575766025dd3f9772c1ba755d253"
+    },
+    {
+     "file": "as_IN-rasa_female-medium.MODEL_CARD.md",
+     "from": "as/as_IN/rasa_female/medium/MODEL_CARD",
+     "bytes": 1074,
+     "sha256": "31d5d045107bd724d50a84cbe6cce8ab78f18050da974361ea59a83360dfc693"
+    }
+   ]
+  },
+  {
+   "name": "as_IN-rasa_male-medium",
+   "engine": "piper",
+   "language": "as",
+   "region": "IN",
+   "voice": "Rasa Male",
+   "licence": "CC-BY-4.0",
+   "author": "AI4Bharat",
+   "link": "https://huggingface.co/datasets/ai4bharat/Rasa",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "as_IN-rasa_male-medium.onnx",
+     "from": "as/as_IN/rasa_male/medium/as_IN-rasa_male-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "aff7fa06f3d6b5893cce02fc583a1e206cd91b4dd22734700eaa61e9408297fc"
+    },
+    {
+     "file": "as_IN-rasa_male-medium.onnx.json",
+     "from": "as/as_IN/rasa_male/medium/as_IN-rasa_male-medium.onnx.json",
+     "bytes": 6239,
+     "sha256": "837e3b3d58b112ef4b392f08101ec7401f1cc0082c62732f6512af7ab5869313"
+    },
+    {
+     "file": "as_IN-rasa_male-medium.MODEL_CARD.md",
+     "from": "as/as_IN/rasa_male/medium/MODEL_CARD",
+     "bytes": 1035,
+     "sha256": "476a0bfd505691a97ad0c6eb8cb72c6c9ad2d16f36a9e453126019350a1ee104"
+    }
+   ]
+  },
+  {
+   "name": "eu_ES-antton-medium",
+   "engine": "piper",
+   "language": "eu",
+   "region": "ES",
+   "voice": "Antton",
+   "licence": "CC-BY-4.0",
+   "author": "Itzune, HiTZ (Aholab)",
+   "link": "https://huggingface.co/datasets/itzune/antton-dataset",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "eu_ES-antton-medium.onnx",
+     "from": "eu/eu_ES/antton/medium/eu_ES-antton-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "74b6685ac2f99414c69f7bee2578993e683943d98ceab61b77c16ba6a4406db3"
+    },
+    {
+     "file": "eu_ES-antton-medium.onnx.json",
+     "from": "eu/eu_ES/antton/medium/eu_ES-antton-medium.onnx.json",
+     "bytes": 6227,
+     "sha256": "a2acbda86fa93b70e695a92f8aa2f987a48ab52db04337758c4a3bab63c4dba2"
+    },
+    {
+     "file": "eu_ES-antton-medium.MODEL_CARD.md",
+     "from": "eu/eu_ES/antton/medium/MODEL_CARD",
+     "bytes": 456,
+     "sha256": "d0404b93d7764243d2c6b555ca2673ddfcf2e7f8a081ee5839e25a675a3dd7e4"
+    }
+   ]
+  },
+  {
+   "name": "eu_ES-maider-medium",
+   "engine": "piper",
+   "language": "eu",
+   "region": "ES",
+   "voice": "Maider",
+   "licence": "CC-BY-4.0",
+   "author": "Itzune, HiTZ (Aholab)",
+   "link": "https://huggingface.co/datasets/itzune/maider-dataset",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "eu_ES-maider-medium.onnx",
+     "from": "eu/eu_ES/maider/medium/eu_ES-maider-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "29afdb42cad95c8785384fb5bdc666f5c5915da9a7a80ec5a314835893745dec"
+    },
+    {
+     "file": "eu_ES-maider-medium.onnx.json",
+     "from": "eu/eu_ES/maider/medium/eu_ES-maider-medium.onnx.json",
+     "bytes": 6227,
+     "sha256": "4bb997fc02562fad9e7c573d54d0616c180ae8e6f69ce13795bc9c2e932f2d24"
+    },
+    {
+     "file": "eu_ES-maider-medium.MODEL_CARD.md",
+     "from": "eu/eu_ES/maider/medium/MODEL_CARD",
+     "bytes": 491,
+     "sha256": "cff7ca7558392f4c1ca0c25c690ebc7a2e50f8cce8c6a477a53627feabfd1177"
+    }
+   ]
+  },
+  {
+   "name": "bn_BD-google-medium",
+   "engine": "piper",
+   "language": "bn",
+   "region": "BD",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://www.openslr.org/37/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "bn_BD-google-medium.onnx",
+     "from": "bn/bn_BD/google/medium/bn_BD-google-medium.onnx",
+     "bytes": 76782515,
+     "sha256": "825dd8c2315957e0287a14b9744eca1852a688bc369ae33cf8d005b28d9e4ab1"
+    },
+    {
+     "file": "bn_BD-google-medium.onnx.json",
+     "from": "bn/bn_BD/google/medium/bn_BD-google-medium.onnx.json",
+     "bytes": 6556,
+     "sha256": "d33f871f293f8351498884ee61b23eba39daf92e760e997d7532d819258788fb"
+    },
+    {
+     "file": "bn_BD-google-medium.MODEL_CARD.md",
+     "from": "bn/bn_BD/google/medium/MODEL_CARD",
+     "bytes": 2551,
+     "sha256": "9f50140a18a684ea06ffe273388b211736d0aa7569d341bf8245acb8b5846ec4"
+    }
+   ]
+  },
+  {
+   "name": "bg_BG-dimitar-medium",
+   "engine": "piper",
+   "language": "bg",
+   "region": "BG",
+   "voice": "Dimitar",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "bg_BG-dimitar-medium.onnx",
+     "from": "bg/bg_BG/dimitar/medium/bg_BG-dimitar-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "2305bc55def71c799fbfc866d15415f57a3465097b7bf9be41a14a26574ad6f3"
+    },
+    {
+     "file": "bg_BG-dimitar-medium.onnx.json",
+     "from": "bg/bg_BG/dimitar/medium/bg_BG-dimitar-medium.onnx.json",
+     "bytes": 6107,
+     "sha256": "5e604812cfc68864643ae2b76bdfaea24142afb21f1830f099f2362a3280d514"
+    },
+    {
+     "file": "bg_BG-dimitar-medium.MODEL_CARD.md",
+     "from": "bg/bg_BG/dimitar/medium/MODEL_CARD",
+     "bytes": 425,
+     "sha256": "88fd2a9181a24bb4dbd21b76e2f8aad9eafb43fd1d78cd1ef4a5bbd0ac2eb6f8"
+    }
+   ]
+  },
+  {
+   "name": "ca_ES-upc_ona-medium",
+   "engine": "piper",
+   "language": "ca",
+   "region": "ES",
+   "voice": "Upc Ona",
+   "licence": "CC-BY-SA-3.0-ES",
+   "author": "FestCat, UPC and Collectivat",
+   "link": "https://collectivat.cat/asr#upc-festcat-tts-corpora",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "ca_ES-upc_ona-medium.onnx",
+     "from": "ca/ca_ES/upc_ona/medium/ca_ES-upc_ona-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "d210b23fe4752d116136c34c47fe4777ddb78d79dd5076a50a483034d5df0e1d"
+    },
+    {
+     "file": "ca_ES-upc_ona-medium.onnx.json",
+     "from": "ca/ca_ES/upc_ona/medium/ca_ES-upc_ona-medium.onnx.json",
+     "bytes": 6173,
+     "sha256": "b3c310d1a0dacf092ffdf3f2fd7b797ce18d33ebe70e34cf9033a91c9053741d"
+    },
+    {
+     "file": "ca_ES-upc_ona-medium.MODEL_CARD.md",
+     "from": "ca/ca_ES/upc_ona/medium/MODEL_CARD",
+     "bytes": 474,
+     "sha256": "4f22999ff8f5763e3a3af0be0bc4b0c08556915138d41a1052c2603da90493de"
+    }
+   ]
+  },
+  {
+   "name": "zh_CN-chaowen-medium",
+   "engine": "piper",
+   "language": "zh",
+   "region": "CN",
+   "voice": "Chaowen",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "sounds": "zh.pinyin",
+   "files": [
+    {
+     "file": "zh_CN-chaowen-medium.onnx",
+     "from": "zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "83a5268616ad0aa2d3e2b67158824b5e23b24e0973473ce28859c059457b824e"
+    },
+    {
+     "file": "zh_CN-chaowen-medium.onnx.json",
+     "from": "zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx.json",
+     "bytes": 4360,
+     "sha256": "48477042ba5f07dc1f10ac535a25f21bb6a0f9c40581d2f6d0ce5f51a1d347a6"
+    },
+    {
+     "file": "zh_CN-chaowen-medium.MODEL_CARD.md",
+     "from": "zh/zh_CN/chaowen/medium/MODEL_CARD",
+     "bytes": 472,
+     "sha256": "4f9386b738601ccfdcca09ba34deef9b976e60930a010c7d5444716d3cfdb0ef"
+    }
+   ]
+  },
+  {
+   "name": "cs_CZ-jirka-medium",
+   "engine": "piper",
+   "language": "cs",
+   "region": "CZ",
+   "voice": "Jirka",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "cs_CZ-jirka-medium.onnx",
+     "from": "cs/cs_CZ/jirka/medium/cs_CZ-jirka-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "9bc0b76bb8f26e1d542bf7ed2ce8a6c764605a5f6edcc7663bd637d0b684c5d9"
+    },
+    {
+     "file": "cs_CZ-jirka-medium.onnx.json",
+     "from": "cs/cs_CZ/jirka/medium/cs_CZ-jirka-medium.onnx.json",
+     "bytes": 6154,
+     "sha256": "0f3e02a631b1c17b4d6bb2fda7f113d5d52788c6494884f4e376b4b6f50cea1e"
+    },
+    {
+     "file": "cs_CZ-jirka-medium.MODEL_CARD.md",
+     "from": "cs/cs_CZ/jirka/medium/MODEL_CARD",
+     "bytes": 459,
+     "sha256": "c78a2da422eef121685d066d7c3b0ad1ce28394ba279dbd7b8c2e02b6e6ac74d"
+    }
+   ]
+  },
+  {
+   "name": "nl_NL-ronnie-medium",
+   "engine": "piper",
+   "language": "nl",
+   "region": "NL",
+   "voice": "Ronnie",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "nl_NL-ronnie-medium.onnx",
+     "from": "nl/nl_NL/ronnie/medium/nl_NL-ronnie-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "c6b69203247c9ff9aaadf59ec51147fffb16bb2c2892eb92d5b75d2f9d096622"
+    },
+    {
+     "file": "nl_NL-ronnie-medium.onnx.json",
+     "from": "nl/nl_NL/ronnie/medium/nl_NL-ronnie-medium.onnx.json",
+     "bytes": 6291,
+     "sha256": "bc75a8810d25fe8e12f44b70f5964913ab7ffbc253cf342d82ed8f112cc527b8"
+    },
+    {
+     "file": "nl_NL-ronnie-medium.MODEL_CARD.md",
+     "from": "nl/nl_NL/ronnie/medium/MODEL_CARD",
+     "bytes": 423,
+     "sha256": "2077f51d464729bea701f602b84dbf364f9ca0b27041b434edd44fddc4e4798e"
+    }
+   ]
+  },
+  {
+   "name": "nl_BE-flemishguy-medium",
+   "engine": "piper",
+   "language": "nl",
+   "region": "BE",
+   "voice": "Flemishguy",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "nl_BE-flemishguy-medium.onnx",
+     "from": "nl/nl_BE/flemishguy/medium/nl_BE-flemishguy-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "09bdb83402af60c587dbb672cbca7d60d5c7911e2105d41d5beb9532c2b5e2c4"
+    },
+    {
+     "file": "nl_BE-flemishguy-medium.onnx.json",
+     "from": "nl/nl_BE/flemishguy/medium/nl_BE-flemishguy-medium.onnx.json",
+     "bytes": 6253,
+     "sha256": "a7e68c357477390b63ff4690a66ee8e355bde98edbb91c49332943d89e57db43"
+    },
+    {
+     "file": "nl_BE-flemishguy-medium.MODEL_CARD.md",
+     "from": "nl/nl_BE/flemishguy/medium/MODEL_CARD",
+     "bytes": 422,
+     "sha256": "15308ef2d6d84033a0269cab826191f4776ad6208b4ff7fd9bb80a78283b8af5"
+    }
+   ]
+  },
+  {
+   "name": "nl_NL-alex-medium",
+   "engine": "piper",
+   "language": "nl",
+   "region": "NL",
+   "voice": "Alex",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "nl_NL-alex-medium.onnx",
+     "from": "nl/nl_NL/alex/medium/nl_NL-alex-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "758fa64ec461545972fc3e509511b48849c6f3f5c821ad55c71d9741d4352bdc"
+    },
+    {
+     "file": "nl_NL-alex-medium.onnx.json",
+     "from": "nl/nl_NL/alex/medium/nl_NL-alex-medium.onnx.json",
+     "bytes": 6289,
+     "sha256": "01eb08f80975aa4643c267abed81e6289463bad77be7b5a96d1773385586519b"
+    },
+    {
+     "file": "nl_NL-alex-medium.MODEL_CARD.md",
+     "from": "nl/nl_NL/alex/medium/MODEL_CARD",
+     "bytes": 420,
+     "sha256": "07138cae7ed81849738f51254f648438f2f3e00bf3133d3b3024de2d04140bdb"
+    }
+   ]
+  },
+  {
+   "name": "nl_BE-nathalie-medium",
+   "engine": "piper",
+   "language": "nl",
+   "region": "BE",
+   "voice": "Nathalie",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "nl_BE-nathalie-medium.onnx",
+     "from": "nl/nl_BE/nathalie/medium/nl_BE-nathalie-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "2f12aea027806c24a0e9fb00080d2ee4cb0954604cc74e2fcdfe40b5d1015a09"
+    },
+    {
+     "file": "nl_BE-nathalie-medium.onnx.json",
+     "from": "nl/nl_BE/nathalie/medium/nl_BE-nathalie-medium.onnx.json",
+     "bytes": 6251,
+     "sha256": "eb3acc456a61317d72c34a5ca97a047e60a6e7b8b31a9b9cb9318d5217374034"
+    },
+    {
+     "file": "nl_BE-nathalie-medium.MODEL_CARD.md",
+     "from": "nl/nl_BE/nathalie/medium/MODEL_CARD",
+     "bytes": 455,
+     "sha256": "f3a3d03509b055f587999b26a78813859c926a0a7da67dcc42bf02552ee7b9b4"
+    }
+   ]
+  },
+  {
+   "name": "nl_BE-rdh-medium",
+   "engine": "piper",
+   "language": "nl",
+   "region": "BE",
+   "voice": "Rdh",
+   "licence": "CC0-1.0",
+   "author": "r-dh",
+   "link": "https://github.com/r-dh/dutch-vl-tts",
+   "files": [
+    {
+     "file": "nl_BE-rdh-medium.onnx",
+     "from": "nl/nl_BE/rdh/medium/nl_BE-rdh-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "59fcf2d6037e1c12386e3d2cf6721c727f286cfeec9db5617407d3bfb4c32559"
+    },
+    {
+     "file": "nl_BE-rdh-medium.onnx.json",
+     "from": "nl/nl_BE/rdh/medium/nl_BE-rdh-medium.onnx.json",
+     "bytes": 5457,
+     "sha256": "83a5719c3cf138cc5fd4a9ad7d6752982a7fb5ccf94b6b6d4a9637bcee1b5d46"
+    },
+    {
+     "file": "nl_BE-rdh-medium.MODEL_CARD.md",
+     "from": "nl/nl_BE/rdh/medium/MODEL_CARD",
+     "bytes": 462,
+     "sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6"
+    }
+   ]
+  },
+  {
+   "name": "nl_NL-pim-medium",
+   "engine": "piper",
+   "language": "nl",
+   "region": "NL",
+   "voice": "Pim",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "nl_NL-pim-medium.onnx",
+     "from": "nl/nl_NL/pim/medium/nl_NL-pim-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "1e1ed370c3b60ca734e525bdcd1f05f71b42bfb0a15693f1e89c012d72052d2a"
+    },
+    {
+     "file": "nl_NL-pim-medium.onnx.json",
+     "from": "nl/nl_NL/pim/medium/nl_NL-pim-medium.onnx.json",
+     "bytes": 6288,
+     "sha256": "eaf09475a6b62191e2f3045202d63b9eb77d5f9769cf2de2f12d4d3c046bf3ac"
+    },
+    {
+     "file": "nl_NL-pim-medium.MODEL_CARD.md",
+     "from": "nl/nl_NL/pim/medium/MODEL_CARD",
+     "bytes": 420,
+     "sha256": "3f7439321a995ecd70fdf480d4702147abb06fc9deca6d195fe5b339fb2b6d15"
+    }
+   ]
+  },
+  {
+   "name": "en_GB-alba-medium",
+   "engine": "piper",
+   "language": "en",
+   "region": "GB",
+   "voice": "Alba",
+   "licence": "CC-BY-4.0",
+   "author": "University of Edinburgh, CSTR",
+   "link": "https://datashare.ed.ac.uk/handle/10283/3270",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "en_GB-alba-medium.onnx",
+     "from": "en/en_GB/alba/medium/en_GB-alba-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "1f9da809b6da1ef4190bb5dd6cce4f4af803274539e9cf9e0693085150bac3d7"
+    },
+    {
+     "file": "en_GB-alba-medium.onnx.json",
+     "from": "en/en_GB/alba/medium/en_GB-alba-medium.onnx.json",
+     "bytes": 6295,
+     "sha256": "ed4b1f015a8aae5eb26d4bdeed7b712c660f5698a0dd954aa6df9c8be60b900b"
+    },
+    {
+     "file": "en_GB-alba-medium.MODEL_CARD.md",
+     "from": "en/en_GB/alba/medium/MODEL_CARD",
+     "bytes": 501,
+     "sha256": "0190e1016a03c46c23f8e920f395a83fc82705ed1b49ba1ded185d7d8357dd6a"
+    }
+   ]
+  },
+  {
+   "name": "en_GB-cori-high",
+   "engine": "piper",
+   "language": "en",
+   "region": "GB",
+   "voice": "Cori",
+   "licence": "Public domain",
+   "author": "Bryce Beattie, LibriVox reader",
+   "link": "https://librivox.org",
+   "files": [
+    {
+     "file": "en_GB-cori-high.onnx",
+     "from": "en/en_GB/cori/high/en_GB-cori-high.onnx",
+     "bytes": 114219352,
+     "sha256": "470b4dd634c98f8a4850d7626ffc3dfc90774628eeef6605a6dd8f88f30a5903"
+    },
+    {
+     "file": "en_GB-cori-high.onnx.json",
+     "from": "en/en_GB/cori/high/en_GB-cori-high.onnx.json",
+     "bytes": 4963,
+     "sha256": "9e7fb5b5671612c22f3c81cbe46c1ae87b031a4632bcb509e499dad6f1e2adec"
+    },
+    {
+     "file": "en_GB-cori-high.MODEL_CARD.md",
+     "from": "en/en_GB/cori/high/MODEL_CARD",
+     "bytes": 468,
+     "sha256": "136e7bd168b6c35b4a5df01a0253297e5773b5775ceae0af5160f264aa58208f"
+    }
+   ]
+  },
+  {
+   "name": "en_GB-cori-medium",
+   "engine": "piper",
+   "language": "en",
+   "region": "GB",
+   "voice": "Cori",
+   "licence": "CC-BY-4.0",
+   "author": "NVIDIA, reader Cori Samuel (LibriVox)",
+   "link": "https://www.openslr.org/109/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "en_GB-cori-medium.onnx",
+     "from": "en/en_GB/cori/medium/en_GB-cori-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "2e0a55e140de672aa19b182602b407607bd2e6c35fc6020c0b1516053c02e995"
+    },
+    {
+     "file": "en_GB-cori-medium.onnx.json",
+     "from": "en/en_GB/cori/medium/en_GB-cori-medium.onnx.json",
+     "bytes": 6354,
+     "sha256": "7204f5ead17759278419129290e51ebb414f09f7ac6cd0e567532592956bbbac"
+    },
+    {
+     "file": "en_GB-cori-medium.MODEL_CARD.md",
+     "from": "en/en_GB/cori/medium/MODEL_CARD",
+     "bytes": 1171,
+     "sha256": "b1cdf93d1b0586941518677eb69c4ebd2db65573c57daeb7e45d3a658aae6cb8"
+    }
+   ]
+  },
+  {
+   "name": "en_GB-northern_english_male-medium",
+   "engine": "piper",
+   "language": "en",
+   "region": "GB",
+   "voice": "Northern English Male",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://www.openslr.org/83/",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "en_GB-northern_english_male-medium.onnx",
+     "from": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "41199d55776c142c151e018cf77bea80ca5f01b7b834f81cd781df5b751bf2fb"
+    },
+    {
+     "file": "en_GB-northern_english_male-medium.onnx.json",
+     "from": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx.json",
+     "bytes": 6267,
+     "sha256": "0159d481609238e47e31114496d004b86d7b49d1f95a81adfb6e5ff758d99013"
+    },
+    {
+     "file": "en_GB-northern_english_male-medium.MODEL_CARD.md",
+     "from": "en/en_GB/northern_english_male/medium/MODEL_CARD",
+     "bytes": 447,
+     "sha256": "a27eec63b7d43f040b0a691c15a3d9a2aeceab266768290efcb30584a6af832f"
+    }
+   ]
+  },
+  {
+   "name": "en_US-hifi_tts_92-medium",
+   "engine": "piper",
+   "language": "en",
+   "region": "US",
+   "voice": "Hifi Tts 92",
+   "licence": "CC-BY-4.0",
+   "author": "NVIDIA, reader Cori Samuel (LibriVox)",
+   "link": "https://www.openslr.org/109/",
+   "files": [
+    {
+     "file": "en_US-hifi_tts_92-medium.onnx",
+     "from": "en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "14d19c09e5b08c9416ef856fd669118f91813b0772714e3d989adbd70f05ff91"
+    },
+    {
+     "file": "en_US-hifi_tts_92-medium.onnx.json",
+     "from": "en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx.json",
+     "bytes": 6409,
+     "sha256": "e593b75cb2795f02e3094831754746d1a9a5abfeb1f05f948c8d1753874e288b"
+    },
+    {
+     "file": "en_US-hifi_tts_92-medium.MODEL_CARD.md",
+     "from": "en/en_US/hifi_tts_92/medium/MODEL_CARD",
+     "bytes": 1422,
+     "sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700"
+    }
+   ]
+  },
+  {
+   "name": "en_US-joe-medium",
+   "engine": "piper",
+   "language": "en",
+   "region": "US",
+   "voice": "Joe",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "en_US-joe-medium.onnx",
+     "from": "en/en_US/joe/medium/en_US-joe-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "abf4b998e34045cbd00eaf050de2de620f81ded6eb8b85a24b022a1c2b3f08d2"
+    },
+    {
+     "file": "en_US-joe-medium.onnx.json",
+     "from": "en/en_US/joe/medium/en_US-joe-medium.onnx.json",
+     "bytes": 6284,
+     "sha256": "9b91a652090ffa8a49e36569afa9acc8ead2b3a22a950e8e6ca11914f3e85d56"
+    },
+    {
+     "file": "en_US-joe-medium.MODEL_CARD.md",
+     "from": "en/en_US/joe/medium/MODEL_CARD",
+     "bytes": 423,
+     "sha256": "4b319248135916e8f5433ce7a9fe5271026b05cb598bab05807b22cb17fd129b"
+    }
+   ]
+  },
+  {
+   "name": "en_US-kristin-medium",
+   "engine": "piper",
+   "language": "en",
+   "region": "US",
+   "voice": "Kristin",
+   "licence": "Public domain",
+   "author": "Bryce Beattie, LibriVox reader",
+   "link": "https://librivox.org",
+   "files": [
+    {
+     "file": "en_US-kristin-medium.onnx",
+     "from": "en/en_US/kristin/medium/en_US-kristin-medium.onnx",
+     "bytes": 63531379,
+     "sha256": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4"
+    },
+    {
+     "file": "en_US-kristin-medium.onnx.json",
+     "from": "en/en_US/kristin/medium/en_US-kristin-medium.onnx.json",
+     "bytes": 4968,
+     "sha256": "5681426d4aead22195de70531eeeeddb46493cfaffc5764b2ea3db73428b651c"
+    },
+    {
+     "file": "en_US-kristin-medium.MODEL_CARD.md",
+     "from": "en/en_US/kristin/medium/MODEL_CARD",
+     "bytes": 479,
+     "sha256": "8c181b1d5f7d8152b914faab941fcbe6b8f0495e63e5189d6f27b8c68c8393fc"
+    }
+   ]
+  },
+  {
+   "name": "et_EE-news-medium",
+   "engine": "piper",
+   "language": "et",
+   "region": "EE",
+   "voice": "News",
+   "licence": "CC-BY-4.0",
+   "author": "University of Tartu",
+   "link": "https://metashare.ut.ee/repository/browse/speech-corpus-of-estonian-news-sentences/37b7c5d6a0d411eebb4773db10791bcfb0c0cf788d2d4030bfaf2f2e6e55dd8d/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "et_EE-news-medium.onnx",
+     "from": "et/et_EE/news/medium/et_EE-news-medium.onnx",
+     "bytes": 76757937,
+     "sha256": "e4a55ec42364c5a2d060bf51ef7525b141b24cd56426f61a3702b44f68f5f21f"
+    },
+    {
+     "file": "et_EE-news-medium.onnx.json",
+     "from": "et/et_EE/news/medium/et_EE-news-medium.onnx.json",
+     "bytes": 6353,
+     "sha256": "281235a43df750a5ca3edc0c752a74c3487e63609c53468a7fce1d4b93d161af"
+    },
+    {
+     "file": "et_EE-news-medium.MODEL_CARD.md",
+     "from": "et/et_EE/news/medium/MODEL_CARD",
+     "bytes": 647,
+     "sha256": "e6e44df0a5e0abc1597690f1ba4eab4507c65e853514a33add760782f8be43ab"
+    }
+   ]
+  },
+  {
+   "name": "fi_FI-harri-medium",
+   "engine": "piper",
+   "language": "fi",
+   "region": "FI",
+   "voice": "Harri",
+   "licence": "CC0-1.0",
+   "author": "Kyubyong Park, LibriVox reader Harri",
+   "link": "https://www.kaggle.com/bryanpark/finnish-single-speaker-speech-dataset",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "fi_FI-harri-medium.onnx",
+     "from": "fi/fi_FI/harri/medium/fi_FI-harri-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "315cd970fc5e3dbae98998cbe9926527196c0a3ebdc7e02e21bd9e7325fd085b"
+    },
+    {
+     "file": "fi_FI-harri-medium.onnx.json",
+     "from": "fi/fi_FI/harri/medium/fi_FI-harri-medium.onnx.json",
+     "bytes": 6079,
+     "sha256": "716ad6fd8cadcdf2f926e76d6f5ce757a93a3fe55e78077319006ea27e60777f"
+    },
+    {
+     "file": "fi_FI-harri-medium.MODEL_CARD.md",
+     "from": "fi/fi_FI/harri/medium/MODEL_CARD",
+     "bytes": 446,
+     "sha256": "49561a63fbbe0bf678a84102617615e2aa7b0b2396417e21773ba795dedd74f5"
+    }
+   ]
+  },
+  {
+   "name": "fr_FR-siwis-medium",
+   "engine": "piper",
+   "language": "fr",
+   "region": "FR",
+   "voice": "Siwis",
+   "licence": "CC-BY-4.0",
+   "author": "SIWIS French corpus",
+   "link": "https://datashare.is.ed.ac.uk/handle/10283/2353",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "fr_FR-siwis-medium.onnx",
+     "from": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef"
+    },
+    {
+     "file": "fr_FR-siwis-medium.onnx.json",
+     "from": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json",
+     "bytes": 6369,
+     "sha256": "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43"
+    },
+    {
+     "file": "fr_FR-siwis-medium.MODEL_CARD.md",
+     "from": "fr/fr_FR/siwis/medium/MODEL_CARD",
+     "bytes": 502,
+     "sha256": "f75d76ec577b5e7a49a7462883d31ef65383022387818a9a0b75bdaf90b9010c"
+    }
+   ]
+  },
+  {
+   "name": "fr_FR-upmc-medium",
+   "engine": "piper",
+   "language": "fr",
+   "region": "FR",
+   "voice": "Upmc",
+   "licence": "CC-BY-SA-4.0",
+   "author": "MaryTTS, UPMC",
+   "link": "https://github.com/marytts/upmc-jessica-data",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "fr_FR-upmc-medium.onnx",
+     "from": "fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx",
+     "bytes": 76753841,
+     "sha256": "5fb1f33170653efe62f5d209d7c89743c5402e24e6010cb0b66cd39ec836e315"
+    },
+    {
+     "file": "fr_FR-upmc-medium.onnx.json",
+     "from": "fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx.json",
+     "bytes": 6307,
+     "sha256": "ee6df9a4ee72b042c0f8dc666bf3045c8a0c126c71b7bc5e45d2c61bcbdf8954"
+    },
+    {
+     "file": "fr_FR-upmc-medium.MODEL_CARD.md",
+     "from": "fr/fr_FR/upmc/medium/MODEL_CARD",
+     "bytes": 653,
+     "sha256": "a2bfe31ce1df02777c4e9e7c29f2cb212ad23f6f7cfd582e39e5b486c499b055"
+    }
+   ]
+  },
+  {
+   "name": "fr_FR-gilles-medium",
+   "engine": "piper",
+   "language": "fr",
+   "region": "FR",
+   "voice": "Gilles",
+   "licence": "CC0-1.0",
+   "author": "Kyubyong Park, LibriVox reader Gilles",
+   "link": "https://www.kaggle.com/datasets/bryanpark/french-single-speaker-speech-dataset",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "fr_FR-gilles-medium.onnx",
+     "from": "fr/fr_FR/gilles/medium/fr_FR-gilles-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "a1708d16f17f16739921c50bec68178483f5e345d2b98109e3e7043843825cd5"
+    },
+    {
+     "file": "fr_FR-gilles-medium.onnx.json",
+     "from": "fr/fr_FR/gilles/medium/fr_FR-gilles-medium.onnx.json",
+     "bytes": 6390,
+     "sha256": "e52bc9064a48cea72e32c638b43e761b51160a915dd34be3e63057836e576e8b"
+    },
+    {
+     "file": "fr_FR-gilles-medium.MODEL_CARD.md",
+     "from": "fr/fr_FR/gilles/medium/MODEL_CARD",
+     "bytes": 595,
+     "sha256": "75519cd6b98076499c31cb95000150ac06a2ccb81de63f3d21d42ceafa08082f"
+    }
+   ]
+  },
+  {
+   "name": "de_DE-kerstin-medium",
+   "engine": "piper",
+   "language": "de",
+   "region": "DE",
+   "voice": "Kerstin",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "de_DE-kerstin-medium.onnx",
+     "from": "de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d"
+    },
+    {
+     "file": "de_DE-kerstin-medium.onnx.json",
+     "from": "de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx.json",
+     "bytes": 6390,
+     "sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081"
+    },
+    {
+     "file": "de_DE-kerstin-medium.MODEL_CARD.md",
+     "from": "de/de_DE/kerstin/medium/MODEL_CARD",
+     "bytes": 388,
+     "sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3"
+    }
+   ]
+  },
+  {
+   "name": "de_DE-thorsten-medium",
+   "engine": "piper",
+   "language": "de",
+   "region": "DE",
+   "voice": "Thorsten",
+   "licence": "CC0-1.0",
+   "author": "Thorsten Mueller",
+   "link": "https://github.com/thorstenMueller/Thorsten-Voice",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "de_DE-thorsten-medium.onnx",
+     "from": "de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f"
+    },
+    {
+     "file": "de_DE-thorsten-medium.onnx.json",
+     "from": "de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json",
+     "bytes": 6455,
+     "sha256": "e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9"
+    },
+    {
+     "file": "de_DE-thorsten-medium.MODEL_CARD.md",
+     "from": "de/de_DE/thorsten/medium/MODEL_CARD",
+     "bytes": 427,
+     "sha256": "c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0"
+    }
+   ]
+  },
+  {
+   "name": "el_GR-rapunzelina-medium",
+   "engine": "piper",
+   "language": "el",
+   "region": "GR",
+   "voice": "Rapunzelina",
+   "licence": "CC0-1.0",
+   "author": "Kyubyong Park, LibriVox reader Rapunzelina",
+   "link": "https://www.kaggle.com/datasets/bryanpark/greek-single-speaker-speech-dataset",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "el_GR-rapunzelina-medium.onnx",
+     "from": "el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "02d4d1ad78f26f6931672536b77034efdc55dbc827ce3cdbedec14fbf8d0288d"
+    },
+    {
+     "file": "el_GR-rapunzelina-medium.onnx.json",
+     "from": "el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx.json",
+     "bytes": 6119,
+     "sha256": "b612d17c62dd01b48ccfa9b0b11ab147ec50eb3802dd4f76e6a6838900b018c1"
+    },
+    {
+     "file": "el_GR-rapunzelina-medium.MODEL_CARD.md",
+     "from": "el/el_GR/rapunzelina/medium/MODEL_CARD",
+     "bytes": 490,
+     "sha256": "bcb6d4bec566a5108a02dcdca292f4ab9a0e856ecc25ed6f8bbccdacb5ab96ef"
+    }
+   ]
+  },
+  {
+   "name": "gu_IN-google-medium",
+   "engine": "piper",
+   "language": "gu",
+   "region": "IN",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://openslr.org/78/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "gu_IN-google-medium.onnx",
+     "from": "gu/gu_IN/google/medium/gu_IN-google-medium.onnx",
+     "bytes": 76821427,
+     "sha256": "3286099de6e8850145f4a0fc8e4b294b7f3120af77e756e4fa71b4329bbb04d7"
+    },
+    {
+     "file": "gu_IN-google-medium.onnx.json",
+     "from": "gu/gu_IN/google/medium/gu_IN-google-medium.onnx.json",
+     "bytes": 7060,
+     "sha256": "056138f67848530afde5aa781c5a8df655574a1d86710b380cfe62f81ebd3de2"
+    },
+    {
+     "file": "gu_IN-google-medium.MODEL_CARD.md",
+     "from": "gu/gu_IN/google/medium/MODEL_CARD",
+     "bytes": 472,
+     "sha256": "4ca041ef4ccf53452012617144709dc384b256dfe0a9629efd724d76466ce271"
+    }
+   ]
+  },
+  {
+   "name": "hu_HU-berta-medium",
+   "engine": "piper",
+   "language": "hu",
+   "region": "HU",
+   "voice": "Berta",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "hu_HU-berta-medium.onnx",
+     "from": "hu/hu_HU/berta/medium/hu_HU-berta-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "dfab34c778ca19b3c8aa9a87dc1f542def96810419920f51330567093068478b"
+    },
+    {
+     "file": "hu_HU-berta-medium.onnx.json",
+     "from": "hu/hu_HU/berta/medium/hu_HU-berta-medium.onnx.json",
+     "bytes": 6109,
+     "sha256": "82683edde9a71a9779660bfa5b06e277236d8c196dc75141d363a00c8aac8efa"
+    },
+    {
+     "file": "hu_HU-berta-medium.MODEL_CARD.md",
+     "from": "hu/hu_HU/berta/medium/MODEL_CARD",
+     "bytes": 456,
+     "sha256": "e2bc213dc52236ed55f88b164991ee9c0741b0f382473b5e241d2065f06f64c9"
+    }
+   ]
+  },
+  {
+   "name": "hu_HU-imre-medium",
+   "engine": "piper",
+   "language": "hu",
+   "region": "HU",
+   "voice": "Imre",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "hu_HU-imre-medium.onnx",
+     "from": "hu/hu_HU/imre/medium/hu_HU-imre-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "bcec8e6e5404baca0fcaf2895da4d02d414d3340b9f80bd94a2112b5c67061ae"
+    },
+    {
+     "file": "hu_HU-imre-medium.onnx.json",
+     "from": "hu/hu_HU/imre/medium/hu_HU-imre-medium.onnx.json",
+     "bytes": 6106,
+     "sha256": "76255f7f3e37ef4f8c10a3685ba1b6727647a002e902fcafa2a0e2ee233a05f1"
+    },
+    {
+     "file": "hu_HU-imre-medium.MODEL_CARD.md",
+     "from": "hu/hu_HU/imre/medium/MODEL_CARD",
+     "bytes": 420,
+     "sha256": "948c1d744bfe1431ad06bcc3aa1e8be2ff275b46c80dda7e8c5d05ae4722bf4c"
+    }
+   ]
+  },
+  {
+   "name": "hu_HU-anna-medium",
+   "engine": "piper",
+   "language": "hu",
+   "region": "HU",
+   "voice": "Anna",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "hu_HU-anna-medium.onnx",
+     "from": "hu/hu_HU/anna/medium/hu_HU-anna-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "134086669d0c0565672a4d9db812d8a8578d8dfc8f675a3f730456cf535bd1f2"
+    },
+    {
+     "file": "hu_HU-anna-medium.onnx.json",
+     "from": "hu/hu_HU/anna/medium/hu_HU-anna-medium.onnx.json",
+     "bytes": 6106,
+     "sha256": "29471452aad97f5d6143c2fe346bf205cb0e42acdb7b6595413695d792efe5e5"
+    },
+    {
+     "file": "hu_HU-anna-medium.MODEL_CARD.md",
+     "from": "hu/hu_HU/anna/medium/MODEL_CARD",
+     "bytes": 455,
+     "sha256": "c72c488c237fbcf0c931cd6011da3ea55f3ced967811ba4d9e905a9b91a428af"
+    }
+   ]
+  },
+  {
+   "name": "is_IS-talromur-medium",
+   "engine": "piper",
+   "language": "is",
+   "region": "IS",
+   "voice": "Talromur",
+   "licence": "CC-BY-4.0",
+   "author": "Talromur corpus",
+   "link": "http://hdl.handle.net/20.500.12537/104",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "is_IS-talromur-medium.onnx",
+     "from": "is/is_IS/talromur/medium/is_IS-talromur-medium.onnx",
+     "bytes": 76757937,
+     "sha256": "1fa943f9a42012c51d1a6b624167d877c0c098ae09e500af005f38300978cd99"
+    },
+    {
+     "file": "is_IS-talromur-medium.onnx.json",
+     "from": "is/is_IS/talromur/medium/is_IS-talromur-medium.onnx.json",
+     "bytes": 6375,
+     "sha256": "c0fd8c7dea27df9add7d5826bc59f8f8f0a665a522120ede5b325708e6c1f37f"
+    },
+    {
+     "file": "is_IS-talromur-medium.MODEL_CARD.md",
+     "from": "is/is_IS/talromur/medium/MODEL_CARD",
+     "bytes": 541,
+     "sha256": "1dce9a11678827506c4a0e92d835a29f22b61e671f01e8b0ef44f7600e37ff51"
+    }
+   ]
+  },
+  {
+   "name": "it_IT-serena-medium",
+   "engine": "piper",
+   "language": "it",
+   "region": "IT",
+   "voice": "Serena",
+   "licence": "CC-BY-4.0",
+   "author": "committa, Serena synthetic data set",
+   "link": "https://huggingface.co/datasets/committa/serena-synthetic-it-27h",
+   "files": [
+    {
+     "file": "it_IT-serena-medium.onnx",
+     "from": "it/it_IT/serena/medium/it_IT-serena-medium.onnx",
+     "bytes": 63516051,
+     "sha256": "fe4e26b2c1236e2a44d2e295cad564d94a0d8b0a9fca1ccdfd70dd4af3116eb5"
+    },
+    {
+     "file": "it_IT-serena-medium.onnx.json",
+     "from": "it/it_IT/serena/medium/it_IT-serena-medium.onnx.json",
+     "bytes": 5254,
+     "sha256": "14cb4995874138b2792ae07753b5540942124761af9ae6609f9b520f28837881"
+    },
+    {
+     "file": "it_IT-serena-medium.MODEL_CARD.md",
+     "from": "it/it_IT/serena/medium/MODEL_CARD",
+     "bytes": 266,
+     "sha256": "1d0dbdc0182d19f6510fd3dcd2893587912a65f8cafe6da57754863f168bbe7e"
+    }
+   ]
+  },
+  {
+   "name": "it_IT-serena-high",
+   "engine": "piper",
+   "language": "it",
+   "region": "IT",
+   "voice": "Serena",
+   "licence": "CC-BY-4.0",
+   "author": "committa, Serena synthetic data set",
+   "link": "https://huggingface.co/datasets/committa/serena-synthetic-it-27h",
+   "files": [
+    {
+     "file": "it_IT-serena-high.onnx",
+     "from": "it/it_IT/serena/high/it_IT-serena-high.onnx",
+     "bytes": 114204024,
+     "sha256": "7462fbdf03727fb4c0c161286ad538fe6436b7e4b1c3059ef52930032475955f"
+    },
+    {
+     "file": "it_IT-serena-high.onnx.json",
+     "from": "it/it_IT/serena/high/it_IT-serena-high.onnx.json",
+     "bytes": 5252,
+     "sha256": "60597bac737a20766591fe24d1315df9a3811dc3509e69bc394cdee19eccbae7"
+    },
+    {
+     "file": "it_IT-serena-high.MODEL_CARD.md",
+     "from": "it/it_IT/serena/high/MODEL_CARD",
+     "bytes": 262,
+     "sha256": "5c388e5b6df184359af472b665a4318b8da8948455dcc39eb48de408ad2d693c"
+    }
+   ]
+  },
+  {
+   "name": "it_IT-paola-medium",
+   "engine": "piper",
+   "language": "it",
+   "region": "IT",
+   "voice": "Paola",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "it_IT-paola-medium.onnx",
+     "from": "it/it_IT/paola/medium/it_IT-paola-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20"
+    },
+    {
+     "file": "it_IT-paola-medium.onnx.json",
+     "from": "it/it_IT/paola/medium/it_IT-paola-medium.onnx.json",
+     "bytes": 6114,
+     "sha256": "10e46e8534dd2d4051f1534ba6542f189f854454acea44a6d45ff464a83260fa"
+    },
+    {
+     "file": "it_IT-paola-medium.MODEL_CARD.md",
+     "from": "it/it_IT/paola/medium/MODEL_CARD",
+     "bytes": 452,
+     "sha256": "5213acedfdf04bacd511b8635697741a753aac40b769e64d9c52a58b56f78950"
+    }
+   ]
+  },
+  {
+   "name": "kn_IN-google-medium",
+   "engine": "piper",
+   "language": "kn",
+   "region": "IN",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://openslr.org/79/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "kn_IN-google-medium.onnx",
+     "from": "kn/kn_IN/google/medium/kn_IN-google-medium.onnx",
+     "bytes": 76841907,
+     "sha256": "f64afb21c0545537f03606f86ea9870235184da53947b4f7c3d4286fb5a9a7b3"
+    },
+    {
+     "file": "kn_IN-google-medium.onnx.json",
+     "from": "kn/kn_IN/google/medium/kn_IN-google-medium.onnx.json",
+     "bytes": 7148,
+     "sha256": "f9f94a32811703e658f19fa0d7cfa3a11301be6d145922fcecc0427b38bfc7b4"
+    },
+    {
+     "file": "kn_IN-google-medium.MODEL_CARD.md",
+     "from": "kn/kn_IN/google/medium/MODEL_CARD",
+     "bytes": 471,
+     "sha256": "4e43a5f43a8a21713ce0756520864bc7dcca088b480c2ba7d87751db02e7c666"
+    }
+   ]
+  },
+  {
+   "name": "kk_KZ-issai-high",
+   "engine": "piper",
+   "language": "kk",
+   "region": "KZ",
+   "voice": "Issai",
+   "licence": "CC-BY-4.0",
+   "author": "ISSAI",
+   "link": "https://github.com/IS2AI/Kazakh_TTS",
+   "files": [
+    {
+     "file": "kk_KZ-issai-high.onnx",
+     "from": "kk/kk_KZ/issai/high/kk_KZ-issai-high.onnx",
+     "bytes": 127864258,
+     "sha256": "4dee767c893e8535da821447d12cb030e3569e11254c14030a1da5d8b2222c16"
+    },
+    {
+     "file": "kk_KZ-issai-high.onnx.json",
+     "from": "kk/kk_KZ/issai/high/kk_KZ-issai-high.onnx.json",
+     "bytes": 4358,
+     "sha256": "eb145ac8712b87beda9f0266e95b98cad76acce89d4626cd8b1408234e9842f0"
+    },
+    {
+     "file": "kk_KZ-issai-high.MODEL_CARD.md",
+     "from": "kk/kk_KZ/issai/high/MODEL_CARD",
+     "bytes": 237,
+     "sha256": "1b0704348a17a5f84fba84caa20d14a116eea9953bb9bc147ada4234d18687a2"
+    }
+   ]
+  },
+  {
+   "name": "ml_IN-google-medium",
+   "engine": "piper",
+   "language": "ml",
+   "region": "IN",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://openslr.org/63/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "ml_IN-google-medium.onnx",
+     "from": "ml/ml_IN/google/medium/ml_IN-google-medium.onnx",
+     "bytes": 76827571,
+     "sha256": "90df3ca12e95b2365ea656621682164859a75899b3cecf3ed5daea0875959f90"
+    },
+    {
+     "file": "ml_IN-google-medium.onnx.json",
+     "from": "ml/ml_IN/google/medium/ml_IN-google-medium.onnx.json",
+     "bytes": 7015,
+     "sha256": "8c41c977efee87a354ed0c89390f6ce58928b71f04778e00bcdb218b210c8958"
+    },
+    {
+     "file": "ml_IN-google-medium.MODEL_CARD.md",
+     "from": "ml/ml_IN/google/medium/MODEL_CARD",
+     "bytes": 473,
+     "sha256": "f12fb74cde51280970a54b211ae9989c67e7db7ddb67fd41e1a90534a6d2c52b"
+    }
+   ]
+  },
+  {
+   "name": "mr_IN-google-medium",
+   "engine": "piper",
+   "language": "mr",
+   "region": "IN",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://openslr.org/64/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "mr_IN-google-medium.onnx",
+     "from": "mr/mr_IN/google/medium/mr_IN-google-medium.onnx",
+     "bytes": 76768179,
+     "sha256": "c6a6e32a2e0791e0651a2df6758c46d06f1edf7c7041a0c2671657836343ccf0"
+    },
+    {
+     "file": "mr_IN-google-medium.onnx.json",
+     "from": "mr/mr_IN/google/medium/mr_IN-google-medium.onnx.json",
+     "bytes": 6467,
+     "sha256": "69f67397abae6715d0f44366437817d7cbf8b3d72fe293be07d712f5979b05cc"
+    },
+    {
+     "file": "mr_IN-google-medium.MODEL_CARD.md",
+     "from": "mr/mr_IN/google/medium/MODEL_CARD",
+     "bytes": 470,
+     "sha256": "694ee402eaa48000d6df6e6fdc455aeb24e599c7f1c748606d14b0762b5dd8cf"
+    }
+   ]
+  },
+  {
+   "name": "ne_NP-google-medium",
+   "engine": "piper",
+   "language": "ne",
+   "region": "NP",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://www.openslr.org/43/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "ne_NP-google-medium.onnx",
+     "from": "ne/ne_NP/google/medium/ne_NP-google-medium.onnx",
+     "bytes": 76786611,
+     "sha256": "4c917f2346a79d2f8d66eac1ecf5e7ca88777036e5930564d514c1e01f1e833c"
+    },
+    {
+     "file": "ne_NP-google-medium.onnx.json",
+     "from": "ne/ne_NP/google/medium/ne_NP-google-medium.onnx.json",
+     "bytes": 6447,
+     "sha256": "c4cb91feaa283cb56527ae47b4737eadc518e8d5c6e310d6eb6addb711ffe355"
+    },
+    {
+     "file": "ne_NP-google-medium.MODEL_CARD.md",
+     "from": "ne/ne_NP/google/medium/MODEL_CARD",
+     "bytes": 460,
+     "sha256": "870cdf1848f9c9145fc3364dd431b52612e9e541f92dd355a7b1b53a538c249a"
+    }
+   ]
+  },
+  {
+   "name": "ne_NP-chitwan-medium",
+   "engine": "piper",
+   "language": "ne",
+   "region": "NP",
+   "voice": "Chitwan",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "ne_NP-chitwan-medium.onnx",
+     "from": "ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "093c497b0cbe9385bb3af2f2cf3fbc400fe1e07803b2ab43e369c49991ba7e82"
+    },
+    {
+     "file": "ne_NP-chitwan-medium.onnx.json",
+     "from": "ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx.json",
+     "bytes": 6224,
+     "sha256": "809d4d4b8656e85d9cb3aa48c716f3459e2c585609a22918558f2367e627e7b3"
+    },
+    {
+     "file": "ne_NP-chitwan-medium.MODEL_CARD.md",
+     "from": "ne/ne_NP/chitwan/medium/MODEL_CARD",
+     "bytes": 419,
+     "sha256": "dbc908356b71858b89020de9aa81e5f35456f9d8ecdc417ced4712e27b708bb7"
+    }
+   ]
+  },
+  {
+   "name": "no_NO-talesyntese-medium",
+   "engine": "piper",
+   "language": "no",
+   "region": "NO",
+   "voice": "Talesyntese",
+   "licence": "CC0-1.0",
+   "author": "National Library of Norway, Sprakbanken",
+   "link": "https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "no_NO-talesyntese-medium.onnx",
+     "from": "no/no_NO/talesyntese/medium/no_NO-talesyntese-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f"
+    },
+    {
+     "file": "no_NO-talesyntese-medium.onnx.json",
+     "from": "no/no_NO/talesyntese/medium/no_NO-talesyntese-medium.onnx.json",
+     "bytes": 6256,
+     "sha256": "373bcab7364e99f8ab9d4ffc79dfb7599171000e62c010d4354a3268bd2d404c"
+    },
+    {
+     "file": "no_NO-talesyntese-medium.MODEL_CARD.md",
+     "from": "no/no_NO/talesyntese/medium/MODEL_CARD",
+     "bytes": 453,
+     "sha256": "d728ecea4943d315ee7e4cd5de00f425a40b79c691e01f72062f4c9ebaaa8bb6"
+    }
+   ]
+  },
+  {
+   "name": "or_IN-rasa_female-medium",
+   "engine": "piper",
+   "language": "or",
+   "region": "IN",
+   "voice": "Rasa Female",
+   "licence": "CC-BY-4.0",
+   "author": "AI4Bharat",
+   "link": "https://huggingface.co/datasets/ai4bharat/Rasa",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "or_IN-rasa_female-medium.onnx",
+     "from": "or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "3a4748c04448260700490629c01356b272da25fdaaf33e96f5a1374d569d1ffc"
+    },
+    {
+     "file": "or_IN-rasa_female-medium.onnx.json",
+     "from": "or/or_IN/rasa_female/medium/or_IN-rasa_female-medium.onnx.json",
+     "bytes": 6160,
+     "sha256": "9d36c095de678684bea77ed79538fd61b6622ebb0a5fdd80aa852621986ee347"
+    },
+    {
+     "file": "or_IN-rasa_female-medium.MODEL_CARD.md",
+     "from": "or/or_IN/rasa_female/medium/MODEL_CARD",
+     "bytes": 1009,
+     "sha256": "1d88f4609aaed1faaf83f9652a70621db3fed99382fd90e72507e66d5b8b405e"
+    }
+   ]
+  },
+  {
+   "name": "or_IN-rasa_male-medium",
+   "engine": "piper",
+   "language": "or",
+   "region": "IN",
+   "voice": "Rasa Male",
+   "licence": "CC-BY-4.0",
+   "author": "AI4Bharat",
+   "link": "https://huggingface.co/datasets/ai4bharat/Rasa",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "or_IN-rasa_male-medium.onnx",
+     "from": "or/or_IN/rasa_male/medium/or_IN-rasa_male-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "9f56de801d7d93d0ae99c89f13e27e7527636961836b8088bb890a72d58388d1"
+    },
+    {
+     "file": "or_IN-rasa_male-medium.onnx.json",
+     "from": "or/or_IN/rasa_male/medium/or_IN-rasa_male-medium.onnx.json",
+     "bytes": 6134,
+     "sha256": "4db4da50afa09484adcc2807a65fa59392cae6a8d3a014f986099248a741ab8c"
+    },
+    {
+     "file": "or_IN-rasa_male-medium.MODEL_CARD.md",
+     "from": "or/or_IN/rasa_male/medium/MODEL_CARD",
+     "bytes": 970,
+     "sha256": "2ca536af1242c9f05bdae2abf8d6ed3bb393eb133242e5954477c929cacc983e"
+    }
+   ]
+  },
+  {
+   "name": "pl_PL-gosia-medium",
+   "engine": "piper",
+   "language": "pl",
+   "region": "PL",
+   "voice": "Gosia",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "pl_PL-gosia-medium.onnx",
+     "from": "pl/pl_PL/gosia/medium/pl_PL-gosia-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "d322ded1f1daffeab41bbacd43d6f62ac83a4a5d4d63a297aa39f345f506b358"
+    },
+    {
+     "file": "pl_PL-gosia-medium.onnx.json",
+     "from": "pl/pl_PL/gosia/medium/pl_PL-gosia-medium.onnx.json",
+     "bytes": 6131,
+     "sha256": "f0cc2f4f53d60274a79bf6ec9d8d17c02e188ae3c7cc170f6d308a97526c351b"
+    },
+    {
+     "file": "pl_PL-gosia-medium.MODEL_CARD.md",
+     "from": "pl/pl_PL/gosia/medium/MODEL_CARD",
+     "bytes": 452,
+     "sha256": "238bae411adb04592aedec7f297270323b6f6f4a41542232cfc1c25fb61f75a9"
+    }
+   ]
+  },
+  {
+   "name": "pl_PL-darkman-medium",
+   "engine": "piper",
+   "language": "pl",
+   "region": "PL",
+   "voice": "Darkman",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "pl_PL-darkman-medium.onnx",
+     "from": "pl/pl_PL/darkman/medium/pl_PL-darkman-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "cf757ee307e3a7c23d5d8f69934deab51683d01c1c6be376d3e13146020f1530"
+    },
+    {
+     "file": "pl_PL-darkman-medium.onnx.json",
+     "from": "pl/pl_PL/darkman/medium/pl_PL-darkman-medium.onnx.json",
+     "bytes": 6133,
+     "sha256": "1208a7d257daba8d0a421e9f55ec8210db009d785cd4f7e0b0c9936b3168f1a0"
+    },
+    {
+     "file": "pl_PL-darkman-medium.MODEL_CARD.md",
+     "from": "pl/pl_PL/darkman/medium/MODEL_CARD",
+     "bytes": 419,
+     "sha256": "a2c89d3059a830d47fb0159973088c02ae3a4c7e56235a3abe63b9507340bdab"
+    }
+   ]
+  },
+  {
+   "name": "pl_PL-mc_speech-medium",
+   "engine": "piper",
+   "language": "pl",
+   "region": "PL",
+   "voice": "Mc Speech",
+   "licence": "CC0-1.0",
+   "author": "czyzi0, The MC Speech Dataset",
+   "link": "https://www.kaggle.com/datasets/czyzi0/the-mc-speech-dataset",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "pl_PL-mc_speech-medium.onnx",
+     "from": "pl/pl_PL/mc_speech/medium/pl_PL-mc_speech-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "4c926111b26753c1b0804bebc239ab490e9d5a16d1b1f5b6aed291cd884e370a"
+    },
+    {
+     "file": "pl_PL-mc_speech-medium.onnx.json",
+     "from": "pl/pl_PL/mc_speech/medium/pl_PL-mc_speech-medium.onnx.json",
+     "bytes": 6205,
+     "sha256": "1271c137539ca544acb94d66cea23430b54be8011ce3fba41cff5c8dbed82a16"
+    },
+    {
+     "file": "pl_PL-mc_speech-medium.MODEL_CARD.md",
+     "from": "pl/pl_PL/mc_speech/medium/MODEL_CARD",
+     "bytes": 438,
+     "sha256": "5bbf1e3e7ece56293a294bfbd5a36b84f7515f153eb20ce8ef97c31cf6e420b5"
+    }
+   ]
+  },
+  {
+   "name": "pt_BR-faber-medium",
+   "engine": "piper",
+   "language": "pt",
+   "region": "BR",
+   "voice": "Faber",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "pt_BR-faber-medium.onnx",
+     "from": "pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc"
+    },
+    {
+     "file": "pt_BR-faber-medium.onnx.json",
+     "from": "pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx.json",
+     "bytes": 6257,
+     "sha256": "6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261"
+    },
+    {
+     "file": "pt_BR-faber-medium.MODEL_CARD.md",
+     "from": "pt/pt_BR/faber/medium/MODEL_CARD",
+     "bytes": 456,
+     "sha256": "a99caaa7e04fea58294ba4dea46a7ba07fa1f7902c6dff65b6ea2be0e98c5132"
+    }
+   ]
+  },
+  {
+   "name": "pt_PT-tugao-medium",
+   "engine": "piper",
+   "language": "pt",
+   "region": "PT",
+   "voice": "Tugao",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "pt_PT-tugao-medium.onnx",
+     "from": "pt/pt_PT/tugão/medium/pt_PT-tugão-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "f90d87efaa88ba0d24018f7e74a0ea3feeddeb407bf46332322a3824e9451219"
+    },
+    {
+     "file": "pt_PT-tugao-medium.onnx.json",
+     "from": "pt/pt_PT/tugão/medium/pt_PT-tugão-medium.onnx.json",
+     "bytes": 6280,
+     "sha256": "511b014b3baeeb7dabc0c96b35ebdc1a039e9436f6912ec94cd85e6a7a6a533e"
+    },
+    {
+     "file": "pt_PT-tugao-medium.MODEL_CARD.md",
+     "from": "pt/pt_PT/tugão/medium/MODEL_CARD",
+     "bytes": 459,
+     "sha256": "81ef346f74b0f33b176435437bc345ab22efde5dccd87acf6f44afc0bc7a034d"
+    }
+   ]
+  },
+  {
+   "name": "pt_BR-cadu-medium",
+   "engine": "piper",
+   "language": "pt",
+   "region": "BR",
+   "voice": "Cadu",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "pt_BR-cadu-medium.onnx",
+     "from": "pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de"
+    },
+    {
+     "file": "pt_BR-cadu-medium.onnx.json",
+     "from": "pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx.json",
+     "bytes": 6256,
+     "sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741"
+    },
+    {
+     "file": "pt_BR-cadu-medium.MODEL_CARD.md",
+     "from": "pt/pt_BR/cadu/medium/MODEL_CARD",
+     "bytes": 420,
+     "sha256": "ccd97b4369f50e6fba3a4fb730643ef2675f87b43c5d22298404c58f8204a375"
+    }
+   ]
+  },
+  {
+   "name": "pt_BR-edresson-medium",
+   "engine": "piper",
+   "language": "pt",
+   "region": "BR",
+   "voice": "Edresson",
+   "licence": "CC-BY-4.0",
+   "author": "Edresson Casanova",
+   "link": "https://github.com/Edresson/TTS-Portuguese-Corpus",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "pt_BR-edresson-medium.onnx",
+     "from": "pt/pt_BR/edresson/medium/pt_BR-edresson-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "823497d58c9af5972a5008a5aed25c25d73e6ad31413342a73993803967c0c6a"
+    },
+    {
+     "file": "pt_BR-edresson-medium.onnx.json",
+     "from": "pt/pt_BR/edresson/medium/pt_BR-edresson-medium.onnx.json",
+     "bytes": 6349,
+     "sha256": "44b9910549f9530e924049b8ef659d73f9d2f9ab50fd3a0b220c4a8736030652"
+    },
+    {
+     "file": "pt_BR-edresson-medium.MODEL_CARD.md",
+     "from": "pt/pt_BR/edresson/medium/MODEL_CARD",
+     "bytes": 484,
+     "sha256": "2f36d39612908af447222bf4809c1c1c7acec2f4b70dd24db424259e9f3c09b4"
+    }
+   ]
+  },
+  {
+   "name": "pt_BR-jeff-medium",
+   "engine": "piper",
+   "language": "pt",
+   "region": "BR",
+   "voice": "Jeff",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "pt_BR-jeff-medium.onnx",
+     "from": "pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "82ddcdb01a0342f078bd89ce2815eda27185818d15e15f06fb9a72ac3bce94e1"
+    },
+    {
+     "file": "pt_BR-jeff-medium.onnx.json",
+     "from": "pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx.json",
+     "bytes": 6256,
+     "sha256": "8dc6e33760a02bc217ae83f8a8ede973c08b0e46c240f48f7f9fb9f0dbe45e0b"
+    },
+    {
+     "file": "pt_BR-jeff-medium.MODEL_CARD.md",
+     "from": "pt/pt_BR/jeff/medium/MODEL_CARD",
+     "bytes": 420,
+     "sha256": "a81ea309434fe2fa23ed89c8ae270bc8aa40908b14e182fae54c021cc368f7a8"
+    }
+   ]
+  },
+  {
+   "name": "ro_RO-mihai-medium",
+   "engine": "piper",
+   "language": "ro",
+   "region": "RO",
+   "voice": "Mihai",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "ro_RO-mihai-medium.onnx",
+     "from": "ro/ro_RO/mihai/medium/ro_RO-mihai-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "ac9e1be65c059279c53500f11e8c276657c7e48a2d33b733add35dbe75748e29"
+    },
+    {
+     "file": "ro_RO-mihai-medium.onnx.json",
+     "from": "ro/ro_RO/mihai/medium/ro_RO-mihai-medium.onnx.json",
+     "bytes": 6164,
+     "sha256": "676076b40563fd494fca394265b0a90f9a984f2949b89ed3c83447917b3e8f3a"
+    },
+    {
+     "file": "ro_RO-mihai-medium.MODEL_CARD.md",
+     "from": "ro/ro_RO/mihai/medium/MODEL_CARD",
+     "bytes": 420,
+     "sha256": "40fc63296c26be3d826390102a39e6e90b299b6431210c33a368338a3f9f2a8b"
+    }
+   ]
+  },
+  {
+   "name": "ru_RU-natasha-medium",
+   "engine": "piper",
+   "language": "ru",
+   "region": "RU",
+   "voice": "Natasha",
+   "licence": "CC-BY-4.0",
+   "author": "SOVA.ai",
+   "link": "http://dataset.sova.ai/SOVA-TTS/natasha",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "ru_RU-natasha-medium.onnx",
+     "from": "ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "e8b6fda373e043e0e45d806c92eb782aec3b92e7c04633f44eecde6cd9538b7e"
+    },
+    {
+     "file": "ru_RU-natasha-medium.onnx.json",
+     "from": "ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx.json",
+     "bytes": 6205,
+     "sha256": "f3d579337ceba34873c7ef473c522eb83d00587e09863b7991afdc886846e64c"
+    },
+    {
+     "file": "ru_RU-natasha-medium.MODEL_CARD.md",
+     "from": "ru/ru_RU/natasha/medium/MODEL_CARD",
+     "bytes": 494,
+     "sha256": "eea51aef83f0028269e885d3552bbfcbcfa89426b2ee7f4fd39a322c568cc5a6"
+    }
+   ]
+  },
+  {
+   "name": "ru_RU-dmitri-medium",
+   "engine": "piper",
+   "language": "ru",
+   "region": "RU",
+   "voice": "Dmitri",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "ru_RU-dmitri-medium.onnx",
+     "from": "ru/ru_RU/dmitri/medium/ru_RU-dmitri-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "9ed9941bac7373f2ec1be36627e0e71a349a59ca5522d4363fd50701db05193a"
+    },
+    {
+     "file": "ru_RU-dmitri-medium.onnx.json",
+     "from": "ru/ru_RU/dmitri/medium/ru_RU-dmitri-medium.onnx.json",
+     "bytes": 6197,
+     "sha256": "c3741c9c1558fc38e902fd80d39155c32a7d019d7d17e3a43eac66b7bd3fbe09"
+    },
+    {
+     "file": "ru_RU-dmitri-medium.MODEL_CARD.md",
+     "from": "ru/ru_RU/dmitri/medium/MODEL_CARD",
+     "bytes": 454,
+     "sha256": "4da875aca6642bd96f0327705e874cbbcc44bc1790ee1d08b3fc0eb266523e5d"
+    }
+   ]
+  },
+  {
+   "name": "ru_RU-denis-medium",
+   "engine": "piper",
+   "language": "ru",
+   "region": "RU",
+   "voice": "Denis",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "ru_RU-denis-medium.onnx",
+     "from": "ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841"
+    },
+    {
+     "file": "ru_RU-denis-medium.onnx.json",
+     "from": "ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx.json",
+     "bytes": 6196,
+     "sha256": "5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb"
+    },
+    {
+     "file": "ru_RU-denis-medium.MODEL_CARD.md",
+     "from": "ru/ru_RU/denis/medium/MODEL_CARD",
+     "bytes": 418,
+     "sha256": "917110d5056810771fd3daea2644bbadf1341816b7631f2043b33be245903432"
+    }
+   ]
+  },
+  {
+   "name": "st_ZA-google-medium",
+   "engine": "piper",
+   "language": "st",
+   "region": "ZA",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google and North-West University",
+   "link": "https://openslr.org/32/",
+   "tuned_from": "hifi_tts_92",
+   "sounds": "st.json",
+   "files": [
+    {
+     "file": "st_ZA-google-medium.onnx",
+     "from": "st/st_ZA/google/medium/st_ZA-google-medium.onnx",
+     "bytes": 76757937,
+     "sha256": "7172f5b58e0dcb7e1c274671844f6944dfb5ed45827087b2f7c3c8a3635f4d00"
+    },
+    {
+     "file": "st_ZA-google-medium.onnx.json",
+     "from": "st/st_ZA/google/medium/st_ZA-google-medium.onnx.json",
+     "bytes": 6113,
+     "sha256": "0dfd5069e824506a0c362d6930e3f0ed0ed411f252eefe743709bf0fab09ea53"
+    },
+    {
+     "file": "st_ZA-google-medium.MODEL_CARD.md",
+     "from": "st/st_ZA/google/medium/MODEL_CARD",
+     "bytes": 735,
+     "sha256": "6b42efa63fe2fa5a81cf35aa064e6bf6e6ce045f83dac67ef6716f67d16e4ad2"
+    }
+   ]
+  },
+  {
+   "name": "tn_ZA-google-medium",
+   "engine": "piper",
+   "language": "tn",
+   "region": "ZA",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google and North-West University",
+   "link": "https://openslr.org/32/",
+   "tuned_from": "hifi_tts_92",
+   "sounds": "tn.json",
+   "files": [
+    {
+     "file": "tn_ZA-google-medium.onnx",
+     "from": "tn/tn_ZA/google/medium/tn_ZA-google-medium.onnx",
+     "bytes": 76757937,
+     "sha256": "ae80dac823c312cb0bfaf1145d773a058af15ded35020fe122a10d8e5e74e60b"
+    },
+    {
+     "file": "tn_ZA-google-medium.onnx.json",
+     "from": "tn/tn_ZA/google/medium/tn_ZA-google-medium.onnx.json",
+     "bytes": 6101,
+     "sha256": "33c4450e3ff6f0bd940a39120a425fac3abd9353242d023ba3d6261930ffd40d"
+    },
+    {
+     "file": "tn_ZA-google-medium.MODEL_CARD.md",
+     "from": "tn/tn_ZA/google/medium/MODEL_CARD",
+     "bytes": 737,
+     "sha256": "8f5ef7c8cfa7e2de454d1d2883712589035b2afbacca7c119b01f14f8d60ed78"
+    }
+   ]
+  },
+  {
+   "name": "si_LK-google-medium",
+   "engine": "piper",
+   "language": "si",
+   "region": "LK",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://openslr.org/30/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "si_LK-google-medium.onnx",
+     "from": "si/si_LK/google/medium/si_LK-google-medium.onnx",
+     "bytes": 76772275,
+     "sha256": "dc957b3851683c0f036490bf4cd5e951faa7bc6cf207a539dd9f54427abdd530"
+    },
+    {
+     "file": "si_LK-google-medium.onnx.json",
+     "from": "si/si_LK/google/medium/si_LK-google-medium.onnx.json",
+     "bytes": 6396,
+     "sha256": "6f058dca09261ad6619b2724c322c5a5f3aa8f9182e8f7ce0e436baabbfdc33c"
+    },
+    {
+     "file": "si_LK-google-medium.MODEL_CARD.md",
+     "from": "si/si_LK/google/medium/MODEL_CARD",
+     "bytes": 555,
+     "sha256": "a7700ef76e198797b95826600b213e0d84bc9aed3847a6fb23e03a3ed627c40d"
+    }
+   ]
+  },
+  {
+   "name": "sk_SK-lili-medium",
+   "engine": "piper",
+   "language": "sk",
+   "region": "SK",
+   "voice": "Lili",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "sk_SK-lili-medium.onnx",
+     "from": "sk/sk_SK/lili/medium/sk_SK-lili-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "5e157712483b66d99289e663ca5728bceb4b4e48d84d837c58796b2f9690de16"
+    },
+    {
+     "file": "sk_SK-lili-medium.onnx.json",
+     "from": "sk/sk_SK/lili/medium/sk_SK-lili-medium.onnx.json",
+     "bytes": 6151,
+     "sha256": "3dd2ed090b681d8ddd9117c8413d9c8a5b56e6845b7bdcae8e2269447917e464"
+    },
+    {
+     "file": "sk_SK-lili-medium.MODEL_CARD.md",
+     "from": "sk/sk_SK/lili/medium/MODEL_CARD",
+     "bytes": 453,
+     "sha256": "adabb92f43f3a02b2312e328731cd2d0161126c028988fa77cd4939cf91253d1"
+    }
+   ]
+  },
+  {
+   "name": "es_ES-carlfm-medium",
+   "engine": "piper",
+   "language": "es",
+   "region": "ES",
+   "voice": "Carlfm",
+   "licence": "Public domain",
+   "author": "carlfm01, LibriVox reader",
+   "link": "https://github.com/carlfm01/my-speech-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "es_ES-carlfm-medium.onnx",
+     "from": "es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "3daa45b7a637b68b2e36b4b195febd35ae5abc44388331a0af9bc4c377bb9c66"
+    },
+    {
+     "file": "es_ES-carlfm-medium.onnx.json",
+     "from": "es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx.json",
+     "bytes": 6246,
+     "sha256": "34db96ea78ea8e9fa087e399bb5900a716bfaa43c7ec084fe6bf85368ea7bcbc"
+    },
+    {
+     "file": "es_ES-carlfm-medium.MODEL_CARD.md",
+     "from": "es/es_ES/carlfm/medium/MODEL_CARD",
+     "bytes": 530,
+     "sha256": "23649a49fa513eae213930d6c9643ed4ee323eb9914a9d913b3bccc0a7723f89"
+    }
+   ]
+  },
+  {
+   "name": "es_ES-davefx-medium",
+   "engine": "piper",
+   "language": "es",
+   "region": "ES",
+   "voice": "Davefx",
+   "licence": "CC0-1.0",
+   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "link": "https://github.com/OHF-Voice/voice-datasets",
+   "tuned_from": "rdh",
+   "files": [
+    {
+     "file": "es_ES-davefx-medium.onnx",
+     "from": "es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07"
+    },
+    {
+     "file": "es_ES-davefx-medium.onnx.json",
+     "from": "es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json",
+     "bytes": 6175,
+     "sha256": "7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256"
+    },
+    {
+     "file": "es_ES-davefx-medium.MODEL_CARD.md",
+     "from": "es/es_ES/davefx/medium/MODEL_CARD",
+     "bytes": 418,
+     "sha256": "2d55d0d84100cde9d9ed88866c2625c89d333a45507d88aa8bae40f6de94c134"
+    }
+   ]
+  },
+  {
+   "name": "es_ES-sharvard-medium",
+   "engine": "piper",
+   "language": "es",
+   "region": "ES",
+   "voice": "Sharvard",
+   "licence": "CC-BY-3.0",
+   "author": "Sharvard corpus",
+   "link": "https://datashare.ed.ac.uk/handle/10283/574",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "es_ES-sharvard-medium.onnx",
+     "from": "es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx",
+     "bytes": 76753841,
+     "sha256": "234dc4cf0fdb53ccb76b9b2c4d7ef1330364762674c1b78c1b62d8608c528a54"
+    },
+    {
+     "file": "es_ES-sharvard-medium.onnx.json",
+     "from": "es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx.json",
+     "bytes": 6160,
+     "sha256": "c3d92a576c2fb5ac5120c9feeb6dd09e6577a564e20c75b91981ee1ceb441a90"
+    },
+    {
+     "file": "es_ES-sharvard-medium.MODEL_CARD.md",
+     "from": "es/es_ES/sharvard/medium/MODEL_CARD",
+     "bytes": 882,
+     "sha256": "05d80690fb21967f301e69a86c61b3c2320002f941a0d7f9423c805ae653b59f"
+    }
+   ]
+  },
+  {
+   "name": "sv_SE-nst-medium",
+   "engine": "piper",
+   "language": "sv",
+   "region": "SE",
+   "voice": "Nst",
+   "licence": "CC0-1.0",
+   "author": "National Library of Norway, Sprakbanken",
+   "link": "https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-17/",
+   "files": [
+    {
+     "file": "sv_SE-nst-medium.onnx",
+     "from": "sv/sv_SE/nst/medium/sv_SE-nst-medium.onnx",
+     "bytes": 63104526,
+     "sha256": "df011f56825a59dd1efc080c38a65a1ef70407e60f63050e9246f43a3d7e471e"
+    },
+    {
+     "file": "sv_SE-nst-medium.onnx.json",
+     "from": "sv/sv_SE/nst/medium/sv_SE-nst-medium.onnx.json",
+     "bytes": 4157,
+     "sha256": "d45dd74cbb4eca58694bf04a97e243044092476f28a55ae26424f0653086980a"
+    },
+    {
+     "file": "sv_SE-nst-medium.MODEL_CARD.md",
+     "from": "sv/sv_SE/nst/medium/MODEL_CARD",
+     "bytes": 306,
+     "sha256": "c85d3e26e47d93e9d9b8572d3c89537c3f8ff212595cb9a3fbd2e07c19432317"
+    }
+   ]
+  },
+  {
+   "name": "ta_IN-google-medium",
+   "engine": "piper",
+   "language": "ta",
+   "region": "IN",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://openslr.org/65/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "ta_IN-google-medium.onnx",
+     "from": "ta/ta_IN/google/medium/ta_IN-google-medium.onnx",
+     "bytes": 76831667,
+     "sha256": "1a2c7e0e2aa79dc5992dd4c09a49e780d6604faa71b9e2219d0ea863c760f523"
+    },
+    {
+     "file": "ta_IN-google-medium.onnx.json",
+     "from": "ta/ta_IN/google/medium/ta_IN-google-medium.onnx.json",
+     "bytes": 7036,
+     "sha256": "f6eea46edf7d9b055b4630baa0f6b1ad86c09d858a981815780c61f906404846"
+    },
+    {
+     "file": "ta_IN-google-medium.MODEL_CARD.md",
+     "from": "ta/ta_IN/google/medium/MODEL_CARD",
+     "bytes": 469,
+     "sha256": "f6a283093fc81136a968be781361079c4352af6e98629bac4d27825872b233ab"
+    }
+   ]
+  },
+  {
+   "name": "tt_RU-issai_female-medium",
+   "engine": "piper",
+   "language": "tt",
+   "region": "RU",
+   "voice": "Issai Female",
+   "licence": "CC-BY-4.0",
+   "author": "ISSAI",
+   "link": "https://github.com/IS2AI/TatarTTS",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "tt_RU-issai_female-medium.onnx",
+     "from": "tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "54eb5209b1b4c046f7aeba2e3d312a29a51eeec1e584f274597ab48a430749b4"
+    },
+    {
+     "file": "tt_RU-issai_female-medium.onnx.json",
+     "from": "tt/tt_RU/issai_female/medium/tt_RU-issai_female-medium.onnx.json",
+     "bytes": 6191,
+     "sha256": "2ba3aa4aacdaa380e1509c2fce672e0ca9c0f1dc9d7a6f34b402dd22b861d9f6"
+    },
+    {
+     "file": "tt_RU-issai_female-medium.MODEL_CARD.md",
+     "from": "tt/tt_RU/issai_female/medium/MODEL_CARD",
+     "bytes": 582,
+     "sha256": "30a1bb89893a24314cf3e2036754d63de92f14115248f1bdd4e876accdbbfa74"
+    }
+   ]
+  },
+  {
+   "name": "te_IN-google-medium",
+   "engine": "piper",
+   "language": "te",
+   "region": "IN",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google",
+   "link": "https://openslr.org/66/",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "te_IN-google-medium.onnx",
+     "from": "te/te_IN/google/medium/te_IN-google-medium.onnx",
+     "bytes": 76829619,
+     "sha256": "fee5f3cb88cb8658172b27e06e931da20fe4edb6b82138dbb9f3c3ccba7316d0"
+    },
+    {
+     "file": "te_IN-google-medium.onnx.json",
+     "from": "te/te_IN/google/medium/te_IN-google-medium.onnx.json",
+     "bytes": 6981,
+     "sha256": "f318848e8a58054258e7e7e106662c57a59311d23650ce884bd80924a6d86ff8"
+    },
+    {
+     "file": "te_IN-google-medium.MODEL_CARD.md",
+     "from": "te/te_IN/google/medium/MODEL_CARD",
+     "bytes": 470,
+     "sha256": "18bf450fa386e8c5637875675c23173b81f370b177f5c5ec3f416059c360bd8b"
+    }
+   ]
+  },
+  {
+   "name": "uk_UA-lada-medium",
+   "engine": "piper",
+   "language": "uk",
+   "region": "UA",
+   "voice": "Lada",
+   "licence": "Apache-2.0",
+   "author": "speech-uk, egorsmkv",
+   "link": "https://huggingface.co/datasets/speech-uk/opentts-lada",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "uk_UA-lada-medium.onnx",
+     "from": "uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "12a880820fa1088643a46c8d483624ca7df7bdca945c3496f5f9fa4386c75317"
+    },
+    {
+     "file": "uk_UA-lada-medium.onnx.json",
+     "from": "uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx.json",
+     "bytes": 6159,
+     "sha256": "75fd595669f0777880f9a0d9d6548151ffe827e799fb67a069ce50af90a1993a"
+    },
+    {
+     "file": "uk_UA-lada-medium.MODEL_CARD.md",
+     "from": "uk/uk_UA/lada/medium/MODEL_CARD",
+     "bytes": 661,
+     "sha256": "62a27a3c622e5108f7c8da5d6a73046d16ba162ebcfd4a33bc9848d7a0a499bc"
+    }
+   ]
+  },
+  {
+   "name": "vi_VN-vais1000-medium",
+   "engine": "piper",
+   "language": "vi",
+   "region": "VN",
+   "voice": "Vais1000",
+   "licence": "CC-BY-4.0",
+   "author": "VAIS",
+   "link": "https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "vi_VN-vais1000-medium.onnx",
+     "from": "vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx",
+     "bytes": 63221984,
+     "sha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471"
+    },
+    {
+     "file": "vi_VN-vais1000-medium.onnx.json",
+     "from": "vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx.json",
+     "bytes": 6197,
+     "sha256": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a"
+    },
+    {
+     "file": "vi_VN-vais1000-medium.MODEL_CARD.md",
+     "from": "vi/vi_VN/vais1000/medium/MODEL_CARD",
+     "bytes": 538,
+     "sha256": "30ddb0c918c28fea1af865c7b2e0b23b77a938734e5db8e667dc50b3b80e9993"
+    }
+   ]
+  },
+  {
+   "name": "cy_GB-bu_tts-medium",
+   "engine": "piper",
+   "language": "cy",
+   "region": "GB",
+   "voice": "Bu Tts",
+   "licence": "CC-BY-4.0",
+   "author": "Bangor University, Techiaith",
+   "link": "https://huggingface.co/datasets/techiaith/bu-tts-cy-en",
+   "tuned_from": "hifi_tts_92",
+   "files": [
+    {
+     "file": "cy_GB-bu_tts-medium.onnx",
+     "from": "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx",
+     "bytes": 76764081,
+     "sha256": "6e0e5f4b486f9ad84c73caa07f116c7d111769a87cb966d68a5dbd5f8220a744"
+    },
+    {
+     "file": "cy_GB-bu_tts-medium.onnx.json",
+     "from": "cy/cy_GB/bu_tts/medium/cy_GB-bu_tts-medium.onnx.json",
+     "bytes": 6504,
+     "sha256": "fd8403571f28b5a77d5bfd0baf42035b026aa4827bfbae2e55351cf5f2a429b8"
+    },
+    {
+     "file": "cy_GB-bu_tts-medium.MODEL_CARD.md",
+     "from": "cy/cy_GB/bu_tts/medium/MODEL_CARD",
+     "bytes": 472,
+     "sha256": "aca68d861625b969d389786c697677ad80441fa4abf23e1607e0ab2fe071cead"
+    }
+   ]
+  },
+  {
+   "name": "xh_ZA-google-medium",
+   "engine": "piper",
+   "language": "xh",
+   "region": "ZA",
+   "voice": "Google",
+   "licence": "CC-BY-SA-4.0",
+   "author": "Google and North-West University",
+   "link": "https://openslr.org/32/",
+   "tuned_from": "hifi_tts_92",
+   "sounds": "xh.json",
+   "files": [
+    {
+     "file": "xh_ZA-google-medium.onnx",
+     "from": "xh/xh_ZA/google/medium/xh_ZA-google-medium.onnx",
+     "bytes": 76764081,
+     "sha256": "31dc7498f3a860eae57cb54a2a5e65d5c329f301a6eed3d7673fc3d822349e9a"
+    },
+    {
+     "file": "xh_ZA-google-medium.onnx.json",
+     "from": "xh/xh_ZA/google/medium/xh_ZA-google-medium.onnx.json",
+     "bytes": 6283,
+     "sha256": "d43226a811135699c3d30b8cbdb3711087c7401ef0d926c8d99a00b0d233bcb1"
+    },
+    {
+     "file": "xh_ZA-google-medium.MODEL_CARD.md",
+     "from": "xh/xh_ZA/google/medium/MODEL_CARD",
+     "bytes": 734,
+     "sha256": "76829f0ea73a30cbb7c46494ec20515bfe4089752fbddfb66bc4925b82894e28"
+    }
+   ]
+  }
+ ]
+}
