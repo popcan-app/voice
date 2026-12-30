@@ -8,7 +8,6 @@ use serde_json::Value;
 use std::path::{Path, PathBuf};
 use unicode_normalization::UnicodeNormalization;
 
-const STEPS: usize = 8;
 const LONGEST_SECONDS: f32 = 60.0;
 pub const LANGUAGES: &[&str] = &[
     "en", "ko", "ja", "ar", "bg", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hi", "hr", "hu", "id", "it", "lt",
@@ -33,6 +32,7 @@ pub struct Supertonic {
     rate: u32,
     chunk: usize,
     depth: usize,
+    steps: usize,
 }
 
 fn fail(e: impl std::fmt::Display) -> String {
@@ -88,7 +88,7 @@ pub fn tidy(sentence: &str) -> String {
 }
 
 impl Supertonic {
-    pub fn load(environment: &Environment, voice: &Voice, threads: usize) -> Result<Self> {
+    pub fn load(environment: &Environment, voice: &Voice, threads: usize, steps: usize) -> Result<Self> {
         if !LANGUAGES.contains(&voice.card.language.as_str()) {
             return Err("the engine does not speak this language".into());
         }
@@ -122,6 +122,7 @@ impl Supertonic {
             chunk: number(&cfg["ae"]["base_chunk_size"])? as usize * factor,
             depth: number(&cfg["ttl"]["latent_dim"])? as usize * factor,
             dir,
+            steps,
         })
     }
 }
@@ -183,8 +184,8 @@ impl Engine for Supertonic {
         let noise = (0..self.depth * frames).map(|_| StandardNormal.sample(&mut rng)).collect();
         let mut latent = floats(shape.clone(), noise)?;
         let room = floats(vec![1, 1, frames as i64], vec![1.0; frames])?;
-        let total = floats(vec![1], vec![STEPS as f32])?;
-        for step in 0..STEPS {
+        let total = floats(vec![1], vec![self.steps as f32])?;
+        for step in 0..self.steps {
             let now = floats(vec![1], vec![step as f32])?;
             let r = self
                 .estimator

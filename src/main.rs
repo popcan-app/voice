@@ -7,6 +7,7 @@ use std::time::Duration;
 
 struct Engines {
     threads: usize,
+    steps: usize,
     runtime: PathBuf,
     environment: Mutex<Option<Environment>>,
     espeak: PathBuf,
@@ -31,7 +32,7 @@ impl Loader for Engines {
                 Ok(Box::new(speak::vits::Vits::load(&self.environment()?, voice, &self.espeak, self.threads)?))
             }
             Kind::Supertonic => {
-                Ok(Box::new(speak::supertonic::Supertonic::load(&self.environment()?, voice, self.threads)?))
+                Ok(Box::new(speak::supertonic::Supertonic::load(&self.environment()?, voice, self.threads, self.steps)?))
             }
         }
     }
@@ -40,7 +41,7 @@ impl Loader for Engines {
 fn run() -> Result<()> {
     let mut args = std::env::args().skip(1);
     let (mut socket, mut voices) = (None, None);
-    let mut engines = Engines { threads: 0, runtime: "lib/libonnxruntime.so".into(), environment: Mutex::new(None), espeak: "espeak-ng-data".into() };
+    let mut engines = Engines { threads: 0, steps: 8, runtime: "lib/libonnxruntime.so".into(), environment: Mutex::new(None), espeak: "espeak-ng-data".into() };
     let mut limits = server::Limits::default();
     while let Some(name) = args.next() {
         let value = args.next().ok_or(format!("{name} needs a value"))?;
@@ -51,6 +52,7 @@ fn run() -> Result<()> {
             "--espeak" => engines.espeak = PathBuf::from(&value),
             "--runtime" => engines.runtime = PathBuf::from(&value),
             "--threads" => engines.threads = number()? as usize,
+            "--steps" => engines.steps = number()?.clamp(2, 16) as usize,
             "--idle" => limits.idle = Duration::from_secs(number()?),
             _ => return Err(format!("unknown option {name}")),
         }

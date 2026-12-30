@@ -2,9 +2,10 @@
 
 Text in, speech out, piece by piece, on a unix socket. One process, one voice in memory, no network.
 
-    speak --socket /run/speak/speak.sock --voices /voices [--threads 4] [--idle 300]
+    speak --socket /run/speak/speak.sock --voices /voices [--threads 4] [--steps 8] [--idle 300]
           [--runtime lib/libonnxruntime.so] [--espeak espeak-ng-data]
 
+`--steps` is how often Supertonic refines the sound: 5 is about a third quicker than 8.
 It ends by itself after `--idle` seconds without a request (0: never).
 
 ## Voices
