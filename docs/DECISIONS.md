@@ -20,4 +20,4 @@ GitHub allows 80 requests a minute and 500 an hour that create content. A releas
 
 ## 5. Two programs, no threads (2026-12-30)
 
-Relaxed SIMD roughly halves the work of the slower models but not every browser has it, so there is one program with it and one without. Threads would need headers that break pages framed by others, so there are none.
+Relaxed SIMD takes a third to a half off the work, but not every browser has it, so there is one program with it and one without. Threads would need headers that break pages framed by others, so there are none.
