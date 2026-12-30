@@ -18,7 +18,7 @@ We stand on the work of others. [AUTHORS.md](AUTHORS.md) names them and thanks t
 
 ## Two licences
 
-`speak` links [eSpeak NG](https://github.com/espeak-ng/espeak-ng), which is GPL-3.0-or-later, so `speak` as a whole is GPL-3.0-or-later: [speak/LICENSE](speak/LICENSE), [speak/NOTICE](speak/NOTICE). Everything outside `speak/`, `vendor/` and `samples/` is Apache-2.0: [LICENSE](LICENSE).
+`speak` links [eSpeak NG](https://github.com/espeak-ng/espeak-ng), which is GPL-3.0-or-later, so `speak` as a whole is GPL-3.0-or-later: [speak/LICENSE](speak/LICENSE), [speak/NOTICE](speak/NOTICE). Everything else we wrote is Apache-2.0: [LICENSE](LICENSE). [NOTICE](NOTICE) lists the parts of others.
 
 They are separate programs. They lie side by side in one image, share no code and never load each other; `voice` starts `speak` as a process of its own. Each release carries the complete source of `speak`, with eSpeak NG, our corrections to it and every crate, as `speak-source.tar.gz`.
 
@@ -65,6 +65,6 @@ Sound, text and models are treated as hostile: `docs/PROTOCOL.md` has every limi
 
 ## Build
 
-`make check` runs everything; it needs Rust, Python 3 and Git. With `VOICE_MODELS` set to a folder that has `en-ru-uk`, `silero_vad` and `tinylid`, the tests with real speech run too; without it they are skipped. `make image` builds the container, `make trial` speaks and listens in a running one, `make source` packs the source of `speak`.
+`make check` runs everything; it needs Rust, Python 3, Git and a checkout of [formula](https://github.com/popcan-app/formula) beside this one. With `VOICE_MODELS` set to a folder that has `en-ru-uk`, `silero_vad` and `tinylid`, the tests with real speech run too; without it they are skipped. `make image` builds the container, `make trial` speaks and listens in a running one, `make source` packs the source of `speak`.
 
 To move to another version of the recognition engine: replace `vendor/tinyasr`, write `vendor/tinyasr.blobs` from the tree of the new commit, read the difference, and write the manifest anew with `scripts/manifest.py`, then `make list`.

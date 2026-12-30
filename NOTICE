@@ -1,0 +1,46 @@
+voice
+Copyright 2026 Jonas Danila
+
+The code of this repository is licensed under the Apache License 2.0 (see
+LICENSE), except for one folder:
+
+speak/ is a separate program under GPL-3.0-or-later (speak/LICENSE), because it
+links eSpeak NG. speak/NOTICE names what it contains. It shares no code with the
+other programs, which start it as a process and never load it. Its complete
+source, eSpeak NG and every crate included, is speak-source.tar.gz of each release. For
+an image between releases, scripts/source.sh packs the same at the commit named in
+the label org.opencontainers.image.revision.
+
+The parts listed below keep their own licences.
+
+In this repository:
+
+  vendor/tinyasr               Apache-2.0   https://github.com/dkaraush/tinyasr
+    unmodified, by dkaraush
+  recognize/tests/sound        CC-BY-4.0    https://huggingface.co/datasets/google/fleurs
+    two recordings of FLEURS by Google, converted to raw samples
+  samples/                     that of each voice, named in languages.json
+    machine speech made with speak; AUTHORS.md names the people behind the voices
+
+The programs voice and voice-recognize also contain the crates, the Rust standard
+library and musl, listed with their licence texts in THIRD-PARTY; speak contains
+those in speak/THIRD-PARTY.
+
+The image ghcr.io/popcan-app/voice and the archives voice-linux-*.tar.gz also contain:
+
+  ONNX Runtime 1.22.0          MIT          https://github.com/microsoft/onnxruntime
+    unmodified release build, loaded by speak when it starts
+  eSpeak NG data               GPL-3.0-or-later  https://github.com/espeak-ng/espeak-ng
+    with speak/espeak/letters.patch
+
+The image is built on gcr.io/distroless/cc-debian13, which adds unmodified packages
+of Debian 13, among them the GNU C Library (LGPL-2.1-or-later), libgcc and libstdc++
+(GPL-3.0-or-later WITH GCC-exception-3.1). Their licences are in /usr/share/doc of the
+image and their source at https://sources.debian.org.
+
+The licence texts are in /opt/voice/licences of the image and in licences/ of the
+archives. Models and voices are in neither. Each has the licence of its author, named
+in languages.json, AUTHORS.md and its model card.
+
+CLA.md is adapted from the Individual Contributor License Agreement of the
+Apache Software Foundation (Apache License 2.0).

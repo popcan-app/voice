@@ -29,7 +29,7 @@ FROM tools AS rest
 ARG TARGETARCH
 COPY scripts/runtime.sh scripts/
 RUN sh scripts/runtime.sh "$TARGETARCH" /out
-COPY LICENSE THIRD-PARTY AUTHORS.md /out/licences/
+COPY LICENSE NOTICE THIRD-PARTY AUTHORS.md /out/licences/
 COPY licences/models /out/licences/models
 COPY speak/LICENSE speak/NOTICE speak/THIRD-PARTY /out/licences/speak/
 COPY vendor/tinyasr/LICENSE /out/licences/tinyasr/LICENSE
