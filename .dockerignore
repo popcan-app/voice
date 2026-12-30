@@ -5,3 +5,4 @@ samples
 speak/target
 models/*
 !models/*.json
+browser/test

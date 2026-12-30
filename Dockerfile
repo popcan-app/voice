@@ -1,5 +1,5 @@
 FROM --platform=$BUILDPLATFORM rust:1.95-slim-trixie@sha256:e14e87345b4d5964ddcc3491d27ee046a0f23820f340c3c1e24da6880141f7c0 AS tools
-RUN apt-get update -qq && apt-get install -qq -y --no-install-recommends ca-certificates cmake curl g++ git make \
+RUN apt-get update -qq && apt-get install -qq -y --no-install-recommends ca-certificates cmake curl g++ git make python3 \
   gcc-aarch64-linux-gnu g++-aarch64-linux-gnu libc6-dev-arm64-cross > /dev/null
 WORKDIR /src
 
@@ -13,10 +13,22 @@ ARG TARGETARCH
 COPY Cargo.toml Cargo.lock ./
 COPY scripts/hear.sh scripts/
 COPY recognize recognize
+COPY browser/Cargo.toml browser/
+COPY browser/src browser/src
 COPY start start
 COPY models models
 COPY vendor vendor
 RUN sh scripts/hear.sh "$TARGETARCH" /out
+
+FROM tools AS browser
+COPY Cargo.toml Cargo.lock ./
+COPY scripts/browser.sh scripts/browser.py scripts/
+COPY recognize recognize
+COPY start start
+COPY models models
+COPY vendor vendor
+COPY browser browser
+RUN sh scripts/browser.sh /out/share/voice/browser
 
 FROM espeak AS speak
 ARG TARGETARCH
@@ -37,6 +49,7 @@ COPY languages.json /out/share/voice/
 
 FROM scratch AS files
 COPY --from=hear /out /
+COPY --from=browser /out /
 COPY --from=speak /out /
 COPY --from=rest /out /
 
