@@ -155,6 +155,21 @@ fn one_connection_hears_several_phrases_and_silence_is_nothing() {
 }
 
 #[test]
+fn a_short_word_is_heard_without_waiting_for_the_end() {
+    let Some(s) = Server::start("short", &[]) else {
+        return;
+    };
+    let mut p = s.peer();
+    let word = &clip("en.s16")[38_400..51_200];
+    write_request(&mut p, &Request::Start(Start { among: among(&["en", "ru"]), partial: true, ..Start::default() })).unwrap();
+    assert_eq!(read_reply(&mut p).unwrap(), Reply::Ready);
+    for c in [&vec![0; 16_000], word, &vec![0; 96_000]].concat().chunks(6400) {
+        write_request(&mut p, &Request::Audio(c.to_vec())).unwrap();
+    }
+    assert!(matches!(read_reply(&mut p).unwrap(), Reply::Language { .. }));
+}
+
+#[test]
 fn what_is_refused() {
     let Some(s) = Server::start("limits", &["--longest", "5", "--silent", "1", "--peers", "2"]) else {
         return;
