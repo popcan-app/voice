@@ -9,6 +9,8 @@ check: vendor licences
 
 test:
 	cargo test --locked
+	TINYASR_KERNEL=i8mm cargo test --locked --test serve
+	TINYASR_KERNEL=neon cargo test --locked --test serve
 
 vendor:
 	sh scripts/check-vendor.sh

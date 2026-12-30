@@ -171,7 +171,7 @@ fn a_short_word_is_heard_without_waiting_for_the_end() {
 
 #[test]
 fn what_is_refused() {
-    let Some(s) = Server::start("limits", &["--longest", "5", "--silent", "1", "--peers", "2"]) else {
+    let Some(s) = Server::start("limits", &["--longest", "5", "--silent", "1"]) else {
         return;
     };
     let start = |l: &str| Start { language: Some(l.into()), ..Start::default() };
@@ -188,12 +188,26 @@ fn what_is_refused() {
     let mut p = s.peer();
     write_request(&mut p, &Request::Start(start("en"))).unwrap();
     assert_eq!(read_reply(&mut p).unwrap(), Reply::Ready);
-    let q = s.peer();
-    std::thread::sleep(Duration::from_millis(200));
-    assert!(matches!(read_reply(&mut s.peer()).unwrap(), Reply::Error { code: Code::Busy, .. }));
     assert!(matches!(read_reply(&mut p).unwrap(), Reply::Error { code: Code::Timeout, .. }));
     assert_eq!(p.read(&mut [0; 1]).unwrap(), 0);
-    drop(q);
+}
+
+#[test]
+fn one_peer_too_many_is_told_so() {
+    let Some(s) = Server::start("busy", &["--peers", "2"]) else {
+        return;
+    };
+    let until = Instant::now() + Duration::from_secs(20);
+    let mut kept = Vec::new();
+    while kept.len() < 2 {
+        assert!(Instant::now() < until);
+        let mut p = s.peer();
+        let _ = write_request(&mut p, &Request::Start(Start { language: Some("en".into()), ..Start::default() }));
+        if matches!(read_reply(&mut p), Ok(Reply::Ready)) {
+            kept.push(p);
+        }
+    }
+    assert!(matches!(read_reply(&mut s.peer()).unwrap(), Reply::Error { code: Code::Busy, .. }));
 }
 
 #[test]
