@@ -1,0 +1,18 @@
+[package]
+name = "voice-recognize"
+description = "Speech recognition behind a unix socket, without network"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tinyasr = { path = "../vendor/tinyasr" }
+
+[lints.clippy]
+all = "deny"

@@ -1,0 +1,4 @@
+/target
+/dist
+/models/*
+!/models/recognize.json
