@@ -409,7 +409,7 @@
    "region": "BG",
    "voice": "Dimitar",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -471,7 +471,7 @@
    "region": "CN",
    "voice": "Chaowen",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "sounds": "zh.pinyin",
@@ -503,7 +503,7 @@
    "region": "CZ",
    "voice": "Jirka",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -534,7 +534,7 @@
    "region": "NL",
    "voice": "Ronnie",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -565,7 +565,7 @@
    "region": "BE",
    "voice": "Flemishguy",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -596,7 +596,7 @@
    "region": "NL",
    "voice": "Alex",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -627,7 +627,7 @@
    "region": "BE",
    "voice": "Nathalie",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -688,7 +688,7 @@
    "region": "NL",
    "voice": "Pim",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -719,7 +719,7 @@
    "region": "GB",
    "voice": "Alba",
    "licence": "CC-BY-4.0",
-   "author": "University of Edinburgh, CSTR",
+   "author": "Cassia Valentini-Botinhao and Junichi Yamagishi, University of Edinburgh, CSTR",
    "link": "https://datashare.ed.ac.uk/handle/10283/3270",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -750,7 +750,7 @@
    "region": "GB",
    "voice": "Cori",
    "licence": "Public domain",
-   "author": "Bryce Beattie, LibriVox reader",
+   "author": "Cori Samuel, LibriVox reader; data set by Bryce Beattie",
    "link": "https://librivox.org",
    "files": [
     {
@@ -872,7 +872,7 @@
    "region": "US",
    "voice": "Joe",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -903,7 +903,7 @@
    "region": "US",
    "voice": "Kristin",
    "licence": "Public domain",
-   "author": "Bryce Beattie, LibriVox reader",
+   "author": "LibriVox reader; data set by Bryce Beattie",
    "link": "https://librivox.org",
    "files": [
     {
@@ -995,7 +995,7 @@
    "region": "FR",
    "voice": "Siwis",
    "licence": "CC-BY-4.0",
-   "author": "SIWIS French corpus",
+   "author": "Junichi Yamagishi, Pierre-Edouard Honnet, Philip Garner and Alexandros Lazaridis, SIWIS French corpus",
    "link": "https://datashare.is.ed.ac.uk/handle/10283/2353",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1088,7 +1088,7 @@
    "region": "DE",
    "voice": "Kerstin",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1119,7 +1119,7 @@
    "region": "DE",
    "voice": "Thorsten",
    "licence": "CC0-1.0",
-   "author": "Thorsten Mueller",
+   "author": "Thorsten Müller",
    "link": "https://github.com/thorstenMueller/Thorsten-Voice",
    "tuned_from": "rdh",
    "files": [
@@ -1212,7 +1212,7 @@
    "region": "HU",
    "voice": "Berta",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1243,7 +1243,7 @@
    "region": "HU",
    "voice": "Imre",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -1274,7 +1274,7 @@
    "region": "HU",
    "voice": "Anna",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1305,7 +1305,7 @@
    "region": "IS",
    "voice": "Talromur",
    "licence": "CC-BY-4.0",
-   "author": "Talromur corpus",
+   "author": "Atli Þór Sigurgeirsson and others, Talrómur 1",
    "link": "http://hdl.handle.net/20.500.12537/104",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1336,7 +1336,7 @@
    "region": "IT",
    "voice": "Serena",
    "licence": "CC-BY-4.0",
-   "author": "committa, Serena synthetic data set",
+   "author": "Marco Baccarani (Committa), serena-synthetic-it-27h",
    "link": "https://huggingface.co/datasets/committa/serena-synthetic-it-27h",
    "files": [
     {
@@ -1366,7 +1366,7 @@
    "region": "IT",
    "voice": "Serena",
    "licence": "CC-BY-4.0",
-   "author": "committa, Serena synthetic data set",
+   "author": "Marco Baccarani (Committa), serena-synthetic-it-27h",
    "link": "https://huggingface.co/datasets/committa/serena-synthetic-it-27h",
    "files": [
     {
@@ -1396,7 +1396,7 @@
    "region": "IT",
    "voice": "Paola",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1581,7 +1581,7 @@
    "region": "NP",
    "voice": "Chitwan",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -1705,7 +1705,7 @@
    "region": "PL",
    "voice": "Gosia",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1736,7 +1736,7 @@
    "region": "PL",
    "voice": "Darkman",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -1798,7 +1798,7 @@
    "region": "BR",
    "voice": "Faber",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1829,7 +1829,7 @@
    "region": "PT",
    "voice": "Tugao",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -1860,7 +1860,7 @@
    "region": "BR",
    "voice": "Cadu",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -1922,7 +1922,7 @@
    "region": "BR",
    "voice": "Jeff",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -1953,7 +1953,7 @@
    "region": "RO",
    "voice": "Mihai",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -1984,7 +1984,7 @@
    "region": "RU",
    "voice": "Natasha",
    "licence": "CC-BY-4.0",
-   "author": "SOVA.ai",
+   "author": "SOVA.ai, Virtual Assistant, LLC",
    "link": "http://dataset.sova.ai/SOVA-TTS/natasha",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -2015,7 +2015,7 @@
    "region": "RU",
    "voice": "Dmitri",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -2046,7 +2046,7 @@
    "region": "RU",
    "voice": "Denis",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -2172,7 +2172,7 @@
    "region": "SK",
    "voice": "Lili",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "hifi_tts_92",
    "files": [
@@ -2203,7 +2203,7 @@
    "region": "ES",
    "voice": "Carlfm",
    "licence": "Public domain",
-   "author": "carlfm01, LibriVox reader",
+   "author": "Tux, LibriVox reader; data set by carlfm01",
    "link": "https://github.com/carlfm01/my-speech-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -2234,7 +2234,7 @@
    "region": "ES",
    "voice": "Davefx",
    "licence": "CC0-1.0",
-   "author": "Volunteers of the Open Home Foundation voice data sets",
+   "author": "Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation",
    "link": "https://github.com/OHF-Voice/voice-datasets",
    "tuned_from": "rdh",
    "files": [
@@ -2265,7 +2265,7 @@
    "region": "ES",
    "voice": "Sharvard",
    "licence": "CC-BY-3.0",
-   "author": "Sharvard corpus",
+   "author": "Vincent Aubanel, Maria Luisa Garcia Lecumberri and Martin Cooke, Sharvard corpus",
    "link": "https://datashare.ed.ac.uk/handle/10283/574",
    "tuned_from": "hifi_tts_92",
    "files": [

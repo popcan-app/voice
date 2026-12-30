@@ -165,13 +165,14 @@ Every Piper voice was trained by Michael Hansen or by the people its model card 
 | --- | --- | --- | --- | --- |
 | AI4Bharat | Assamese, Odia | `as_IN-rasa_female-medium`, `as_IN-rasa_male-medium`, `or_IN-rasa_female-medium`, `or_IN-rasa_male-medium` | CC-BY-4.0 | https://huggingface.co/datasets/ai4bharat/Rasa |
 | Bangor University, Techiaith | Welsh | `cy_GB-bu_tts-medium` | CC-BY-4.0 | https://huggingface.co/datasets/techiaith/bu-tts-cy-en |
-| Bryce Beattie, LibriVox reader | English | `en_GB-cori-high`, `en_US-kristin-medium` | Public domain | https://librivox.org |
-| carlfm01, LibriVox reader | Spanish | `es_ES-carlfm-medium` | Public domain | https://github.com/carlfm01/my-speech-datasets |
-| ClArTTS, MBZUAI | Arabic | `ar_JO-clartts-medium` | CC-BY-4.0 | https://www.clartts.com/ |
-| committa, Serena synthetic data set | Italian | `it_IT-serena-medium`, `it_IT-serena-high` | CC-BY-4.0 | https://huggingface.co/datasets/committa/serena-synthetic-it-27h |
+| Cori Samuel, LibriVox reader; data set by Bryce Beattie | English | `en_GB-cori-high` | Public domain | https://librivox.org, https://brycebeattie.com/files/tts/ |
+| LibriVox reader; data set by Bryce Beattie | English | `en_US-kristin-medium` | Public domain | https://librivox.org, https://brycebeattie.com/files/tts/ |
+| Tux, LibriVox reader; data set by carlfm01 | Spanish | `es_ES-carlfm-medium` | Public domain | https://github.com/carlfm01/my-speech-datasets |
+| ClArTTS, MBZUAI | Arabic | `ar_JO-clartts-medium` | CC-BY-4.0 | https://www.clartts.com/, https://huggingface.co/datasets/MBZUAI/ClArTTS |
+| Marco Baccarani (Committa), serena-synthetic-it-27h; no person read it, the voice is a synthetic one of Qwen3-TTS | Italian | `it_IT-serena-medium`, `it_IT-serena-high` | CC-BY-4.0 | https://huggingface.co/datasets/committa/serena-synthetic-it-27h |
 | czyzi0, The MC Speech Dataset | Polish | `pl_PL-mc_speech-medium` | CC0-1.0 | https://www.kaggle.com/datasets/czyzi0/the-mc-speech-dataset |
 | Edresson Casanova | Portuguese | `pt_BR-edresson-medium` | CC-BY-4.0 | https://github.com/Edresson/TTS-Portuguese-Corpus |
-| FestCat, UPC and Collectivat | Catalan | `ca_ES-upc_ona-medium` | CC-BY-SA-3.0-ES | https://collectivat.cat/asr#upc-festcat-tts-corpora |
+| FestCat, UPC and Collectivat | Catalan | `ca_ES-upc_ona-medium` | CC-BY-SA-3.0-ES | https://collectivat.cat/asr#upc-festcat-tts-corpora ([archived](https://web.archive.org/web/20240418001030/https://collectivat.cat/asr)) |
 | Google | Bengali | `bn_BD-google-medium` | CC-BY-SA-4.0 | https://www.openslr.org/37/ |
 | Google | English | `en_GB-northern_english_male-medium` | CC-BY-SA-4.0 | https://www.openslr.org/83/ |
 | Google | Gujarati | `gu_IN-google-medium` | CC-BY-SA-4.0 | https://openslr.org/78/ |
@@ -190,21 +191,21 @@ Every Piper voice was trained by Michael Hansen or by the people its model card 
 | Kyubyong Park, LibriVox reader Gilles | French | `fr_FR-gilles-medium` | CC0-1.0 | https://www.kaggle.com/datasets/bryanpark/french-single-speaker-speech-dataset |
 | Kyubyong Park, LibriVox reader Harri | Finnish | `fi_FI-harri-medium` | CC0-1.0 | https://www.kaggle.com/bryanpark/finnish-single-speaker-speech-dataset |
 | Kyubyong Park, LibriVox reader Rapunzelina | Greek | `el_GR-rapunzelina-medium` | CC0-1.0 | https://www.kaggle.com/datasets/bryanpark/greek-single-speaker-speech-dataset |
-| MaryTTS, UPMC | French | `fr_FR-upmc-medium` | CC-BY-SA-4.0 | https://github.com/marytts/upmc-jessica-data |
-| National Library of Norway, Sprakbanken | Norwegian | `no_NO-talesyntese-medium` | CC0-1.0 | https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/ |
+| MaryTTS, UPMC | French | `fr_FR-upmc-medium` | CC-BY-SA-4.0 | https://github.com/marytts/upmc-jessica-data, https://github.com/marytts/upmc-pierre-data |
+| National Library of Norway, Sprakbanken | Norwegian | `no_NO-talesyntese-medium` | CC0-1.0 | https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/ ([archived](https://web.archive.org/web/20231129194817/https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/)) |
 | National Library of Norway, Sprakbanken | Swedish | `sv_SE-nst-medium` | CC0-1.0 | https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-17/ |
 | NVIDIA, reader Cori Samuel (LibriVox) | English | `en_GB-cori-medium`, `en_US-hifi_tts_92-medium` | CC-BY-4.0 | https://www.openslr.org/109/ |
 | r-dh | Dutch | `nl_BE-rdh-medium` | CC0-1.0 | https://github.com/r-dh/dutch-vl-tts |
-| Sharvard corpus | Spanish | `es_ES-sharvard-medium` | CC-BY-3.0 | https://datashare.ed.ac.uk/handle/10283/574 |
-| SIWIS French corpus | French | `fr_FR-siwis-medium` | CC-BY-4.0 | https://datashare.is.ed.ac.uk/handle/10283/2353 |
-| SOVA.ai | Russian | `ru_RU-natasha-medium` | CC-BY-4.0 | http://dataset.sova.ai/SOVA-TTS/natasha |
+| Vincent Aubanel, Maria Luisa Garcia Lecumberri and Martin Cooke, Sharvard corpus | Spanish | `es_ES-sharvard-medium` | CC-BY-3.0 | https://datashare.ed.ac.uk/handle/10283/574 |
+| Junichi Yamagishi, Pierre-Edouard Honnet, Philip Garner and Alexandros Lazaridis, SIWIS French corpus | French | `fr_FR-siwis-medium` | CC-BY-4.0 | https://datashare.is.ed.ac.uk/handle/10283/2353 |
+| SOVA.ai, Virtual Assistant, LLC | Russian | `ru_RU-natasha-medium` | CC-BY-4.0 | http://dataset.sova.ai/SOVA-TTS/natasha, https://github.com/sovaai/sova-dataset |
 | speech-uk, egorsmkv | Ukrainian | `uk_UA-lada-medium` | Apache-2.0 | https://huggingface.co/datasets/speech-uk/opentts-lada |
-| Talromur corpus | Icelandic | `is_IS-talromur-medium` | CC-BY-4.0 | http://hdl.handle.net/20.500.12537/104 |
-| Thorsten Mueller | German | `de_DE-thorsten-medium` | CC0-1.0 | https://github.com/thorstenMueller/Thorsten-Voice |
-| University of Edinburgh, CSTR | English | `en_GB-alba-medium` | CC-BY-4.0 | https://datashare.ed.ac.uk/handle/10283/3270 |
+| Atli Þór Sigurgeirsson and others, Talrómur 1 | Icelandic | `is_IS-talromur-medium` | CC-BY-4.0 | http://hdl.handle.net/20.500.12537/104 |
+| Thorsten Müller | German | `de_DE-thorsten-medium` | CC0-1.0 | https://github.com/thorstenMueller/Thorsten-Voice |
+| Cassia Valentini-Botinhao and Junichi Yamagishi, University of Edinburgh, CSTR | English | `en_GB-alba-medium` | CC-BY-4.0 | https://datashare.ed.ac.uk/handle/10283/3270 |
 | University of Tartu | Estonian | `et_EE-news-medium` | CC-BY-4.0 | https://metashare.ut.ee/repository/browse/speech-corpus-of-estonian-news-sentences/37b7c5d6a0d411eebb4773db10791bcfb0c0cf788d2d4030bfaf2f2e6e55dd8d/ |
 | VAIS | Vietnamese | `vi_VN-vais1000-medium` | CC-BY-4.0 | https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus |
-| Volunteers of the Open Home Foundation voice data sets | Bulgarian, Chinese, Czech, Dutch, English, German, Hungarian, Italian, Nepali, Polish, Portuguese, Romanian, Russian, Slovak, Spanish | `bg_BG-dimitar-medium`, `zh_CN-chaowen-medium`, `cs_CZ-jirka-medium`, `nl_NL-ronnie-medium`, `nl_BE-flemishguy-medium`, `nl_NL-alex-medium`, `nl_BE-nathalie-medium`, `nl_NL-pim-medium`, `en_US-joe-medium`, `de_DE-kerstin-medium`, `hu_HU-berta-medium`, `hu_HU-imre-medium`, `hu_HU-anna-medium`, `it_IT-paola-medium`, `ne_NP-chitwan-medium`, `pl_PL-gosia-medium`, `pl_PL-darkman-medium`, `pt_BR-faber-medium`, `pt_PT-tugao-medium`, `pt_BR-cadu-medium`, `pt_BR-jeff-medium`, `ro_RO-mihai-medium`, `ru_RU-dmitri-medium`, `ru_RU-denis-medium`, `sk_SK-lili-medium`, `es_ES-davefx-medium` | CC0-1.0 | https://github.com/OHF-Voice/voice-datasets |
+| Volunteers of the voice data sets of Nabu Casa and the Open Home Foundation | Bulgarian, Chinese, Czech, Dutch, English, German, Hungarian, Italian, Nepali, Polish, Portuguese, Romanian, Russian, Slovak, Spanish | `bg_BG-dimitar-medium`, `zh_CN-chaowen-medium`, `cs_CZ-jirka-medium`, `nl_NL-ronnie-medium`, `nl_BE-flemishguy-medium`, `nl_NL-alex-medium`, `nl_BE-nathalie-medium`, `nl_NL-pim-medium`, `en_US-joe-medium`, `de_DE-kerstin-medium`, `hu_HU-berta-medium`, `hu_HU-imre-medium`, `hu_HU-anna-medium`, `it_IT-paola-medium`, `ne_NP-chitwan-medium`, `pl_PL-gosia-medium`, `pl_PL-darkman-medium`, `pt_BR-faber-medium`, `pt_PT-tugao-medium`, `pt_BR-cadu-medium`, `pt_BR-jeff-medium`, `ro_RO-mihai-medium`, `ru_RU-dmitri-medium`, `ru_RU-denis-medium`, `sk_SK-lili-medium`, `es_ES-davefx-medium` | CC0-1.0 | https://github.com/OHF-Voice/voice-datasets |
 
 Most of these voices did not start from nothing. They were tuned from one of two others:
 
@@ -214,6 +215,21 @@ Most of these voices did not start from nothing. They were tuned from one of two
 | r-dh, dutch-vl-tts | `rdh` | CC0-1.0 | https://github.com/r-dh/dutch-vl-tts |
 
 The Bengali voice also learned from CMU INDIC (http://festvox.org/cmu_indic/index.html), Copyright (c) 2009-2017 Carnegie Mellon University; its notice is in the model card.
+
+The Swedish voice was trained by KBLab at the National Library of Sweden.
+
+The texts of the licences:
+
+- CC0-1.0: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+- CC-BY-3.0: https://creativecommons.org/licenses/by/3.0/legalcode
+- CC-BY-4.0: https://creativecommons.org/licenses/by/4.0/legalcode
+- CC-BY-SA-3.0-ES: https://creativecommons.org/licenses/by-sa/3.0/es/legalcode.es
+- CC-BY-SA-4.0: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+- Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+A licence for recordings is not a permission to speak in the name of a person. The moral and personal rights of the readers stay with them, and the University of Edinburgh says so expressly for the voice of Alba: any use derogatory to her is prohibited.
+
+The authors of the recordings do not endorse Popcan. Their recordings were turned into voices by those who trained them.
 
 The voices were changed by us in no way. The samples in `samples/` were made with `speak`: they are machine speech, not recordings of people.
 
