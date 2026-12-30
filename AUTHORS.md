@@ -38,13 +38,45 @@ Thank you for the small model that half of the world's voice programs quietly re
 
 Thank you for opening the weights and showing how far one model can go.
 
-### Serde, serde_json, and RustCrypto
+### Serde, serde_json, itoa and zmij, by David Tolnay, Erick Tryzelaar and contributors
 
-- **Links:** https://github.com/serde-rs/serde and https://github.com/serde-rs/json, by David Tolnay, Erick Tryzelaar and contributors; https://github.com/RustCrypto/hashes, by the RustCrypto developers
-- **Licence:** MIT or Apache-2.0
-- **We use them for:** the messages on the socket and the manifest; the checksums of the models.
+- **Links:** https://github.com/serde-rs/serde, https://github.com/serde-rs/json, https://github.com/dtolnay/itoa, https://github.com/dtolnay/zmij
+- **Licence:** MIT or Apache-2.0; zmij MIT
+- **We use them for:** the messages on the socket and the manifest.
 
 Thank you for code one never has to think about.
+
+### sha2, digest and the other crates of RustCrypto, by the RustCrypto developers
+
+- **Links:** https://github.com/RustCrypto/hashes, https://github.com/RustCrypto/traits, https://github.com/RustCrypto/utils
+- **Licence:** MIT or Apache-2.0
+- **We use them for:** the checksums of the models.
+
+They stand on **generic-array** by Bartłomiej Kamiński and Aaron Trent (https://github.com/fizyk20/generic-array, MIT) and **typenum** by Paho Lurie-Gregg and Andre Bogus (https://github.com/paholg/typenum, MIT or Apache-2.0). Thank you all for making the careful way the easy one.
+
+### memchr, by Andrew Gallant
+
+- **Link:** https://github.com/BurntSushi/memchr
+- **Licence:** MIT or Unlicense
+- **We use it for:** reading JSON quickly.
+
+Thank you for the joy of fast and well explained code.
+
+### Rust, by the Rust Project and its contributors
+
+- **Link:** https://www.rust-lang.org, with the crates `libc` and `cfg-if`
+- **Licence:** MIT or Apache-2.0
+- **We use it for:** everything we wrote here.
+
+Thank you for a language in which a program may listen to strangers and still let us sleep.
+
+### musl, by Rich Felker and contributors
+
+- **Link:** https://musl.libc.org
+- **Licence:** MIT
+- **We use it for:** programs that run on any Linux, without anything beside them.
+
+Thank you for twenty years of saying no to what is not needed.
 
 ## What the models learned from, and how
 
@@ -81,3 +113,26 @@ Thank you for sharing the tools of the trade.
 - **We use it for:** measuring every language. The two recordings in `recognize/tests/sound` come from it, converted to raw samples and otherwise unchanged.
 
 Thank you to the authors, and to everybody who sat down and read the sentences aloud.
+
+### The sounds that are not speech
+
+- **ESC-50, by Karol J. Piczak:** https://github.com/karolpiczak/ESC-50, CC BY-NC 3.0. Rain, dogs, engines, keyboards: 100 of its recordings showed us that the program keeps quiet when nobody speaks.
+- **GTZAN, by George Tzanetakis and Perry Cook:** 40 pieces of music for the same purpose. It is known without a clear licence.
+
+We only listened to both while measuring. Nothing of them is in this repository or in the models.
+
+### Piper and its voices, by Michael Hansen, the Open Home Foundation and the people who lent their voices
+
+- **Link:** https://github.com/OHF-Voice/piper1-gpl
+- **Licence:** GPL-3.0 for the program; each voice has its own
+- **We use it for:** reading made-up codes aloud when we measure. It is not a part of the program.
+
+Thank you to everybody who gave a voice to a machine so that others can be heard.
+
+### faster-whisper, by SYSTRAN, and Speaches, by Fedir Zadniprovskyi
+
+- **Links:** https://github.com/SYSTRAN/faster-whisper, https://github.com/speaches-ai/speaches
+- **Licence:** MIT
+- **We use them for:** something good to compare with. Popcan listened with them first.
+
+Thank you for carrying us until here.

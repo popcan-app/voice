@@ -8,6 +8,7 @@ The ears and the voice of [Popcan](https://popcan.app): small programs that turn
 | `models/recognize.json` | which models exist, where they come from, their checksums and licences |
 | `vendor/tinyasr/` | the recognition engine, unchanged, at a pinned commit |
 | `docs/PROTOCOL.md` | how to talk to it |
+| `docs/MEASUREMENTS.md` | how well it hears, how fast, and what a review of the engine found |
 
 Speech will be a second crate beside `recognize/`, with its own manifest beside the first.
 
@@ -35,10 +36,10 @@ A model is a file in the folder of the models, unpacked, under the name in `file
 
 ## Build
 
-`make check` runs everything. With `VOICE_MODELS` set to a folder that has `en-ru-uk`, `silero_vad` and `tinylid`, the tests with real speech run too; without it they are skipped. `make static` builds static programs with musl for x86-64 and arm64 into `dist/`.
+`make check` runs everything; it needs Rust, Python 3 and Git. With `VOICE_MODELS` set to a folder that has `en-ru-uk`, `silero_vad` and `tinylid`, the tests with real speech run too; without it they are skipped. `make static` builds static programs with musl for x86-64 and arm64 into `dist/`.
 
 To move to another version of the engine: replace `vendor/tinyasr`, write `vendor/tinyasr.blobs` from the tree of the new commit, read the difference, and write the manifest anew with `scripts/manifest.py`.
 
 ## Licence
 
-Apache-2.0, see [LICENSE](LICENSE). The models and `vendor/` keep the licences of their authors.
+Apache-2.0, see [LICENSE](LICENSE). The models and `vendor/` keep the licences of their authors. [THIRD-PARTY](THIRD-PARTY) holds the licence texts of all that is linked into the program; `python3 -I scripts/third-party.py` writes it anew.
