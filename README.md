@@ -51,7 +51,7 @@ The first address is always the maker's, pinned to one commit. `hosted` models a
 
 | Models | Hosted by us | Why |
 | --- | --- | --- |
-| tinyasr, tinylid, Silero VAD | yes | Apache-2.0 and MIT |
+| tinyasr, tinylid, Silero VAD | yes | Apache-2.0 and MIT; the texts are beside them in `models-1` |
 | Piper voices | yes | only voices are listed whose recordings, and those of the voice they were tuned from, allow commercial use and copies. Their model card with the credit is one of the files |
 | Supertonic 3 | no | copies are allowed, but only with its conditions of use passed on as a binding term. They are downloaded from its maker after the user has accepted them |
 
