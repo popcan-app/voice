@@ -19,8 +19,12 @@ fn base(code: &str) -> String {
     code.split(['-', '_']).next().unwrap_or("").to_ascii_lowercase()
 }
 
+pub fn fits(languages: &[String], code: &str) -> bool {
+    languages.iter().any(|l| l.eq_ignore_ascii_case(code) || base(l) == code.to_ascii_lowercase())
+}
+
 fn has(e: &Entry, code: &str) -> bool {
-    e.languages.iter().any(|l| l.eq_ignore_ascii_case(code)) || e.languages.iter().any(|l| base(l) == code.to_ascii_lowercase())
+    fits(&e.languages, code)
 }
 
 pub fn choose<'a>(packs: &[&'a Entry], language: &str, among: &[String], loaded: &[String]) -> Option<&'a Entry> {

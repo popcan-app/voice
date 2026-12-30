@@ -1,0 +1,22 @@
+[package]
+name = "voice-browser"
+description = "Speech recognition as a WebAssembly program for a browser worker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "hear"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+tinyasr = { path = "../vendor/tinyasr" }
+voice-recognize = { path = "../recognize" }
+
+[lints.clippy]
+all = "deny"

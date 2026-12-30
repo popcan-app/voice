@@ -61,6 +61,39 @@ fn add(s: &mut String, words: &[Word]) {
     }
 }
 
+#[derive(Default)]
+pub struct Opening {
+    sound: Vec<f32>,
+    looked: usize,
+    dropped: usize,
+}
+
+impl Opening {
+    pub fn push(&mut self, x: &[f32]) {
+        self.sound.extend_from_slice(x);
+    }
+
+    pub fn look(&mut self, ended: bool, speech: impl FnOnce(&[f32]) -> Vec<(usize, usize)>) -> bool {
+        if !ended && self.sound.len() < self.looked + LOOK {
+            return false;
+        }
+        let ranges = speech(&self.sound);
+        let spoken: usize = ranges.iter().map(|(a, b)| b - a).sum();
+        let quiet = ranges.last().map_or(0, |(_, b)| self.sound.len() - b);
+        if spoken == 0 && self.sound.len() > 4 * RATE as usize {
+            let n = self.sound.len() - RATE as usize;
+            self.sound.drain(..n);
+            self.dropped += n;
+        }
+        self.looked = self.sound.len();
+        ended || spoken >= DECIDE || (spoken >= DECIDE_PAUSED && quiet >= PAUSE)
+    }
+
+    pub fn sound(&self) -> &[f32] {
+        &self.sound
+    }
+}
+
 struct Heard {
     text: String,
     spent: Duration,
@@ -215,41 +248,27 @@ impl<S: Read + Write> Hearing<'_, S> {
     }
 
     fn live(&mut self, s: &Start, among: &[String], t: &mut Taken, h: &mut Heard) -> Result<Option<Option<String>>, Stop> {
-        let (mut first, mut ended, mut looked) = (Vec::new(), false, 0);
-        let mut dropped = 0;
+        let (mut opening, mut ended) = (Opening::default(), false);
         let mut language = s.language.clone();
         while language.is_none() && !ended {
             match self.sound(t)? {
                 None => return Ok(None),
                 Some(None) => ended = true,
-                Some(Some(x)) => first.extend_from_slice(&x),
+                Some(Some(x)) => opening.push(&x),
             }
-            if !ended && first.len() < looked + LOOK {
-                continue;
-            }
-            looked = first.len();
             let engine = self.engine;
-            let ranges = self.work(h, || engine.speech(&first));
-            let spoken: usize = ranges.iter().map(|(a, b)| b - a).sum();
-            let quiet = ranges.last().map_or(0, |(_, b)| first.len() - b);
-            if ended || spoken >= DECIDE || (spoken >= DECIDE_PAUSED && quiet >= PAUSE) {
-                language = self.decide(s, among, &first, h)?;
-            }
-            if language.is_none() && spoken == 0 && first.len() > 4 * RATE as usize {
-                let n = first.len() - RATE as usize;
-                first.drain(..n);
-                dropped += n;
-                looked = first.len();
+            if opening.look(ended, |x| self.work(h, || engine.speech(x))) {
+                language = self.decide(s, among, opening.sound(), h)?;
             }
         }
         let Some(language) = language else {
             return Ok(Some(None));
         };
-        h.offset = dropped as f32 / RATE as f32;
+        h.offset = opening.dropped as f32 / RATE as f32;
         let m = self.models(&language, among, h)?;
         let mut r = Session::new(&m, &language, Options::default()).map_err(|e| Stop::Fail(Code::Language, e))?;
         r.set_context_phrases(&s.hints.iter().map(String::as_str).collect::<Vec<_>>(), HINT_SCORE);
-        let mut next = Some(first);
+        let mut next = Some(opening.sound);
         loop {
             if let Some(x) = next.take() {
                 for x in x.chunks(RATE as usize) {
