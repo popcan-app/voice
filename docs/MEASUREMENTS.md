@@ -94,3 +94,23 @@ Read by us at the pinned commit; about 16,900 lines, no dependencies.
 - **Data:** by its author trained mainly on YODAS v3, videos published under Creative Commons. Whether single videos carried the right licence nobody can check. The code of the training and a full list of the data are not published.
 
 Both were tried with AddressSanitizer: on x86-64 with the kernels for AVX2, AVX and SSE2 and all assertions, and again without the overflow checks (8,261 changed files, 310 sounds); on an Apple M3 with the kernels `i8mm`, `dot` and `neon` (282 sounds, 593 models). The kernels for AVX-512 and VNNI were not tried. The arm64 program for Linux ran only under emulation; the same code passed its tests on the Apple M3.
+
+## In a browser
+
+The clips of `browser/` in Playwright's Chromium 161 and WebKit 27.2 on Linux, on 8 virtual cores of an AMD EPYC, four clips at once, 2026-12-30. Whole phrases, the faster of two runs after one that did not count. Milliseconds of work for a second of sound, and the memory of WebAssembly after the last run:
+
+| Model | Chromium, relaxed | Chromium, plain | WebKit, relaxed | WebKit, plain | Memory |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| en-es-it-pt | 70 | 102 | 82 | 135 | 100 MiB |
+| en-ru-uk | 98 | 133 | 119 | 178 | 102 MiB |
+| fr-de | 171 | 242 | 205 | 341 | 99 MiB |
+| el | 244 | 371 | 274 | 510 | 102 MiB |
+| lt-lv | 241 | 370 | 262 | 513 | 104 MiB |
+| middle of all 38 | 244 | 372 | 267 | 512 | 104 MiB |
+| slowest of all 38 | 281 | 415 | 302 | 549 | 125 MiB |
+
+- Every text was that of the native program: 38 clips, both programs, both browsers, and node.
+- Loading the three files took 0.24 to 0.33 s once they were in memory.
+- Two other recordings were passed over (`UNSURE` in `scripts/clips.py`): one letter or the full stop at the end differed. So the programs do not always agree to the last letter.
+- The programs are 0.79 and 0.80 MB. Built on macOS (arm64) and on Linux (x86-64) they were the same byte for byte.
+- Not tried: a phone, Safari on an Apple system, Firefox, and live words of all models.
