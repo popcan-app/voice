@@ -29,4 +29,4 @@
 
 `models/*.json` and `samples/` give `languages.json` (`scripts/languages.py`), checked against `languages.schema.json`. Samples and licence texts of models are files of the release `v<version>`, copies of the models those of the release `models-1`.
 
-`browser.json` is written when the image is built (`scripts/browser.py`), because it has the checksums of the programs built there. Two builds of one commit give the same bytes; the release compares those made on x86-64 and on arm64.
+`browser.json` is written when the image is built (`scripts/browser.py`), because it has the checksums of the programs built there. Two builds of one commit give the same bytes on every machine; the release compares those made on x86-64 and on arm64. Cargo mixes the name of the building machine into the names of crates with a build script, and those decide the order of the functions, so `scripts/rustc.sh` tells Cargo the same machine everywhere.

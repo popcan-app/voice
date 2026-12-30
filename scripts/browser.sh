@@ -7,6 +7,7 @@ mkdir -p "$1"
 out=$(cd "$1" && pwd)
 cd "$(dirname "$0")/.."
 paths="--remap-path-prefix=$(pwd)=/src --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$(rustc --print sysroot)=/rust"
+export RUSTC="$(pwd)/scripts/rustc.sh"
 for kind in simd relaxed; do
   features=+simd128
   [ "$kind" = simd ] || features=+simd128,+relaxed-simd

@@ -22,7 +22,7 @@ RUN sh scripts/hear.sh "$TARGETARCH" /out
 
 FROM tools AS browser
 COPY Cargo.toml Cargo.lock ./
-COPY scripts/browser.sh scripts/browser.py scripts/
+COPY scripts/browser.sh scripts/browser.py scripts/rustc.sh scripts/
 COPY recognize recognize
 COPY start start
 COPY models models
