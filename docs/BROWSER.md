@@ -27,7 +27,7 @@ The models are the unpacked files of `languages.json`: `silero_vad`, `tinylid` a
 
 ## Policy of the page
 
-The page and the worker need `'wasm-unsafe-eval'` in `script-src`, and `worker-src` has to allow the address of `hear.js`. Nothing else: no threads, so no isolation headers.
+The worker needs `'wasm-unsafe-eval'` in `script-src`. Loaded from its address it has the policy of the answer that carries `hear.js`, so the page needs nothing but a `worker-src` (or `script-src`) that allows this address; only a worker from a `blob:` takes the policy of the page. No threads, so no isolation headers.
 
 ## Messages
 
