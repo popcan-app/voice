@@ -3,14 +3,14 @@ const HALF: usize = 24;
 
 pub enum Input {
     Whole,
-    Double(Doubler),
+    Double(Box<Doubler>),
 }
 
 impl Input {
     pub fn new(rate: u32) -> Option<Input> {
         match rate {
             16_000 => Some(Input::Whole),
-            8_000 => Some(Input::Double(Doubler::new())),
+            8_000 => Some(Input::Double(Box::new(Doubler::new()))),
             _ => None,
         }
     }
