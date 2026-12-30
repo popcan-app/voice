@@ -109,7 +109,7 @@ An error is `{"error": "<code>", "message": "..."}`:
 | `request` | not one line of JSON as described here, longer than 64 KiB, or a `speed` out of range |
 | `timeout` | the request did not arrive within 10 s, or paused for 5 s |
 | `empty` | no text |
-| `length` | more than 8000 characters, more than 15 minutes of sound, or a sentence of more than 60 s |
+| `length` | more than 8000 characters, more than 15 minutes of sound, or a piece without a pause of more than 40 s |
 | `voice` | no such voice |
 | `language` | no voice for this language. For a script that no installed voice reads, this is the moment to offer one |
 | `model` | a file of the voice is missing or damaged |

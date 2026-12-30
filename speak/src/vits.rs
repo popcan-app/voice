@@ -81,6 +81,8 @@ impl Vits {
                 .map_err(fail)?
                 .with_optimization_level(GraphOptimizationLevel::All)
                 .map_err(fail)?
+                .with_execution_providers([ort::ep::CPU::default().with_arena_allocator(false).build()])
+                .map_err(fail)?
                 .with_intra_threads(threads)
                 .map_err(fail)?
                 .commit_from_file(voice.root.join(&voice.card.model))

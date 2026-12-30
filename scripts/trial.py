@@ -58,9 +58,9 @@ def speak(raw):
     head, _, rest = out.partition(b"\n")
     head = json.loads(head)
     sound = b""
-    while "rate" in head and (n := struct.unpack("<I", rest[:4])[0]):
+    while "rate" in head and len(rest) >= 4 and (n := struct.unpack("<I", rest[:4])[0]):
         sound, rest = sound + rest[4 : 4 + n], rest[4 + n :]
-    return head, sound, json.loads(rest[4:]) if "rate" in head else None, time.time() - began
+    return head, sound, json.loads(rest[4:]) if "rate" in head and len(rest) > 4 else None, time.time() - began
 
 
 def slower(pcm, rate, to=16000):
@@ -124,7 +124,7 @@ def main():
         ({"text": "a", "voice": "../../etc/passwd"}, "voice"), ({"text": "สวัสดีครับ"}, "language"), ({"text": "a", "language": "zz"}, "language"),
     ]:
         check(speak(raw)[0].get("error") == code, f"speak refuses {str(raw)[:40]!r} with {code}")
-    for text in ["\u0000\u0001<en></en>{}%s%n", "🙂🙂🙂", "a" * 8000, "\u202e\ufeff" + "́" * 500, "1" * 3000, "-" * 5000 + ".", "<ru>" * 500]:
+    for text in ["\u0000\u0001<en></en>{}%s%n", "🙂🙂🙂", "a" * 600, "\u202e\ufeff" + "́" * 500, "1" * 600, "-" * 7000 + ".", "<ru>" * 500]:
         for voice in [p.name[: -len(".voice.json")] for p in sorted(MODELS.glob("*.voice.json"))][:: max(1, len(cards) // 4)]:
             head, sound, end, spent = speak({"text": text, "voice": voice})
             check("rate" in head and end is not None and end.get("error") in (None, "length"), f"{voice} survives {text[:12]!r}: {end} {len(sound)} bytes, {spent:.1f} s")

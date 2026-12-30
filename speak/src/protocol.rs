@@ -77,7 +77,12 @@ fn read_within(from: &mut dyn Read, longest: Duration) -> Result<Request> {
             return Err(fail("request", "the request is too long"));
         }
     }
-    let r: Request = serde_json::from_slice(&line).map_err(|_| fail("request", "the request is not understood"))?;
+    let unclear = || fail("request", "the request is not understood");
+    if line.first() != Some(&b'{') {
+        return Err(unclear());
+    }
+    let mut r: Request = serde_json::from_slice(&line).map_err(|_| unclear())?;
+    r.text = r.text.replace('\0', " ");
     if r.text.chars().count() > LONGEST_TEXT {
         return Err(fail("length", "the text is too long"));
     }
@@ -125,9 +130,11 @@ mod tests {
     fn accepts_and_refuses() {
         assert_eq!(read("{\"text\":\"hi\",\"voice\":\"a\"}\nrest").unwrap().text, "hi");
         assert!(read("{\"list\":true}\n").unwrap().list);
+        assert_eq!(read("{\"text\":\"a\\u0000b\"}\n").unwrap().text, "a b");
         for bad in [
             "{\"text\":\"hi\"}",
             "x\n",
+            "[true]\n",
             "{\"text\":\" \"}\n",
             "{\"text\":\"a\",\"speed\":9}\n",
             "{\"text\":\"a\",\"x\":1}\n",

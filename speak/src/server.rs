@@ -78,7 +78,15 @@ pub fn serve(listener: UnixListener, root: PathBuf, loader: Box<dyn Loader>, lim
             }
             let leave = Leave(s);
             answer(stream, &leave.0);
+            give_back();
         });
+    }
+}
+
+fn give_back() {
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    unsafe {
+        libc::malloc_trim(0);
     }
 }
 
@@ -155,6 +163,7 @@ fn respond(stream: &mut UnixStream, shared: &Shared, r: Request) -> Result<()> {
     let ready = slot.as_mut().is_some_and(|l| l.id == voice.id || l.engine.turn_to(&voice));
     if !ready {
         *slot = None;
+        give_back();
     }
     let engine = match slot.take() {
         Some(l) => l.engine,

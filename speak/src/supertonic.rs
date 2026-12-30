@@ -8,7 +8,7 @@ use serde_json::Value;
 use std::path::{Path, PathBuf};
 use unicode_normalization::UnicodeNormalization;
 
-const LONGEST_SECONDS: f32 = 60.0;
+const LONGEST_SECONDS: f32 = 40.0;
 pub const LANGUAGES: &[&str] = &[
     "en", "ko", "ja", "ar", "bg", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hi", "hr", "hu", "id", "it", "lt",
     "lv", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi",
@@ -97,6 +97,8 @@ impl Supertonic {
             Session::builder(environment)
                 .map_err(fail)?
                 .with_optimization_level(GraphOptimizationLevel::All)
+                .map_err(fail)?
+                .with_execution_providers([ort::ep::CPU::default().with_arena_allocator(false).build()])
                 .map_err(fail)?
                 .with_intra_threads(threads)
                 .map_err(fail)?
