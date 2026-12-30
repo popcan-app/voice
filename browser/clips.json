@@ -1,0 +1,344 @@
+[
+ {
+  "model": "am",
+  "language": "am",
+  "text": "እሱ እንዳለው የWi-Fi የበር ደብል ሰራ።",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/am_et/audio/dev.tar.gz",
+  "recording": "3268197893244997528.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "ar",
+  "language": "ar",
+  "text": "لم تكن هناك غابات كبيرة في أرض كنعان، لذلك كان الخشب باهظ الثمن.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ar_eg/audio/dev.tar.gz",
+  "recording": "2533845002383450344.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "be",
+  "language": "be",
+  "text": "Мне гэта здавалася бессэнсоўным і, канечне, несправядлівым.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/be_by/audio/dev.tar.gz",
+  "recording": "13133710066679919693.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "bg-sr-hr-bs-sl-mk",
+  "language": "bg",
+  "text": "Резултатът от графичния анализ ще бъде публикуван в обществен уебсайт.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/bg_bg/audio/dev.tar.gz",
+  "recording": "13355981808098636237.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "bn",
+  "language": "bn",
+  "text": "বিজ্ঞানীরা জানাচ্ছেন সংঘর্ষের ফলে সৃষ্ট বিস্ফোরণ ছিল বিপুল।",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/bn_in/audio/dev.tar.gz",
+  "recording": "1689242038473278354.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "el",
+  "language": "el",
+  "text": "Αυτό δεν μου βγάζει νόημα, σε κάθε περίπτωση δεν ήταν δίκαιο.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/el_gr/audio/dev.tar.gz",
+  "recording": "11952486910910712619.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "en-es-it-pt",
+  "language": "es",
+  "text": "Aerosmith canceló los conciertos pendientes de su gira.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/es_419/audio/test.tar.gz",
+  "recording": "2904500607028287971.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "en-fa",
+  "language": "fa",
+  "text": "کشتی‌گیران همکار نیز به لونا ادای احترام کردند.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/fa_ir/audio/test.tar.gz",
+  "recording": "2429365418083437624.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "en-km",
+  "language": "km",
+  "text": "កម្មវិធីមួយចំនួនមានតំបន់បោះតង់ពិសេសសម្រាប់គ្រួសារដែលមានក្មេងតូច",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/km_kh/audio/dev.tar.gz",
+  "recording": "1487287024089060102.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "en-ru-uk",
+  "language": "ru",
+  "text": "О первых случаях заболевания в этом сезоне было сообщено в июле.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ru_ru/audio/dev.tar.gz",
+  "recording": "10221250944584729444.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "fa",
+  "language": "fa",
+  "text": "کشتی‌گیران همکار نیز به لونا ادای احترام کردند.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/fa_ir/audio/test.tar.gz",
+  "recording": "2429365418083437624.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "fr-de",
+  "language": "fr",
+  "text": "Cela ne me semblait pas logique, ce n'était certainement pas juste.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/fr_fr/audio/dev.tar.gz",
+  "recording": "12736265345443968280.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "gu-bn-pa-si-or-as",
+  "language": "gu",
+  "text": "કેટલાક તહેવારોમાં નાના બાળકો ધરાવતા પરિવારો માટે ખાસ કેમ્પિંગ એરિયા હોય.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/gu_in/audio/dev.tar.gz",
+  "recording": "10705954769440054561.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "he",
+  "language": "he",
+  "text": "אפשרות שנהיית יותר ויותר פופולרית לאלו שמתכננים שנת חופש היא לטייל וללמוד.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/he_il/audio/dev.tar.gz",
+  "recording": "1019693691850823222.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "hi-mr-ur",
+  "language": "hi",
+  "text": "स्पेन के लोगों ने उपनिवेश काल की शुरुआत की जो तीन शताब्दियों तक जारी रहा.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/hi_in/audio/dev.tar.gz",
+  "recording": "11636485706819037033.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "hu-fi-et",
+  "language": "hu",
+  "text": "Megoldásként készített egy Wi-Fi-s kapucsengőt.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/hu_hu/audio/dev.tar.gz",
+  "recording": "12839566498184960165.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "id-ms",
+  "language": "id",
+  "text": "Sungai-sungai di pedalaman dapat menjadi tema yang bagus untuk liburan.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/id_id/audio/dev.tar.gz",
+  "recording": "8845002768424838526.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "ja",
+  "language": "ja",
+  "text": "応援してくださる方々がいて幸せです。",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ja_jp/audio/train.tar.gz",
+  "recording": "11418033304732701051.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "ka-hy",
+  "language": "ka",
+  "text": "Ცხოვრების უმეტესი წლები ებრაელმა ოჯახმა ღია ძის ქვეშ გაატარა.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ka_ge/audio/dev.tar.gz",
+  "recording": "10930914540372163294.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "kk-ky",
+  "language": "kk",
+  "text": "Полиция дене онда шамамен бір күні болғанын айтты.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/kk_kz/audio/dev.tar.gz",
+  "recording": "13992666318746195366.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "ko",
+  "language": "ko",
+  "text": "가나안에는 큰 숲이 없었기 때문에 나무가 무척 비쌌다.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ko_kr/audio/dev.tar.gz",
+  "recording": "10171268745771502507.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "ku",
+  "language": "ku-Sorani",
+  "text": "زۆرینەی ژیانی خێزانێکی یەهودی لە دەرەوەدا بووە.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ckb_iq/audio/dev.tar.gz",
+  "recording": "17151662578258185215.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "lt-lv",
+  "language": "lt",
+  "text": "Didžiąją dalį laiko hebrajų šeimos praleisdavo lauke.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/lt_lt/audio/dev.tar.gz",
+  "recording": "10790853165784323581.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "mn",
+  "language": "mn",
+  "text": "Еврейн гэр бүлийн амьдралын ихэнх хэсэг задгай агаарт байдаг байв.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/mn_mn/audio/dev.tar.gz",
+  "recording": "11146888713654681487.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "my",
+  "language": "my",
+  "text": "မော်ဒိုဗာတွင် အဓိကဘာသာမှာ အော်တိုဒေါက်စ် ခရစ်ယာန် ဖြစ်သည်။",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/my_mm/audio/dev.tar.gz",
+  "recording": "15893750149599792167.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "nl-sv-no-da-is-af",
+  "language": "nl",
+  "text": "Wetenschappers zeggen dat door de botsing een enorme explosie is ontstaan.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/nl_nl/audio/dev.tar.gz",
+  "recording": "10861840529731988769.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "pl-cs-sk",
+  "language": "pl",
+  "text": "Według mnie to nie miało sensu i na pewno nie było sprawiedliwe.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/pl_pl/audio/dev.tar.gz",
+  "recording": "12154596340558735099.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "ro-sq",
+  "language": "ro",
+  "text": "Oamenii de știință spun că explozia cauzată de coliziune a fost uriașă.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ro_ro/audio/dev.tar.gz",
+  "recording": "13521895535155709644.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "ta-te-kn-ml",
+  "language": "ta",
+  "text": "பின்னர் பஜன்களைப் பாடுவதில் லக்கா சிங் முன்னிலை வகித்தார்.'",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ta_in/audio/dev.tar.gz",
+  "recording": "10650408327098762339.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "tg",
+  "language": "tg",
+  "text": "Бисёри умри оилаи ҷуҳуд дар ҳавои кушод мегузашт.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/tg_tj/audio/dev.tar.gz",
+  "recording": "15514114785507883095.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "th-lo",
+  "language": "th",
+  "text": "ตํารวจกล่าวว่าดูเหมือนศพจะอยู่ตรงนั้นมาประมาณหนึ่งวันแล้ว",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/th_th/audio/dev.tar.gz",
+  "recording": "11585774507430331850.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "tk",
+  "language": "tk",
+  "text": "We belli wagtdan soň häsiýetleşýär.",
+  "source": "Common Voice 17",
+  "archive": "https://huggingface.co/datasets/fsicoli/common_voice_17_0/resolve/8262c16bf297c87a9cd88c51997c4758ed7a8ba2/audio/tk/test/tk_test_0.tar",
+  "recording": "common_voice_tk_36937475.mp3",
+  "licence": "CC0-1.0"
+ },
+ {
+  "model": "tr-az",
+  "language": "tr",
+  "text": "Bu sezon hastalığın ilk vakaları Temmuz'un sonlarında bildirildi.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/tr_tr/audio/dev.tar.gz",
+  "recording": "14659721761627604160.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "tt-ba",
+  "language": "tt",
+  "text": "Югарыда санап кителгән җирләргә биргәндә генә аның әҗере була.",
+  "source": "Common Voice 17",
+  "archive": "https://huggingface.co/datasets/fsicoli/common_voice_17_0/resolve/8262c16bf297c87a9cd88c51997c4758ed7a8ba2/audio/tt/test/tt_test_0.tar",
+  "recording": "common_voice_tt_17349483.mp3",
+  "licence": "CC0-1.0"
+ },
+ {
+  "model": "uz",
+  "language": "uz-Latn",
+  "text": "Moldovadagi asosiy din pravoslav nasroniylikdir.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/uz_uz/audio/dev.tar.gz",
+  "recording": "12223926268447218896.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "vi",
+  "language": "vi",
+  "text": "Tôn giáo, chính ở Moldova là chính thống giáo.",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/vi_vn/audio/dev.tar.gz",
+  "recording": "13054055761306097020.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "yue",
+  "language": "yue",
+  "text": "本貴該疾病的首個案例是在七月底上報的。",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/yue_hant_hk/audio/dev.tar.gz",
+  "recording": "12051591719515070431.wav",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "model": "zh",
+  "language": "zh-Hans",
+  "text": "西班牙人开始了长达三个世纪的殖民时期。",
+  "source": "FLEURS",
+  "archive": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/audio/dev.tar.gz",
+  "recording": "11184525298057700964.wav",
+  "licence": "CC-BY-4.0"
+ }
+]

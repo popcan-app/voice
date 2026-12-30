@@ -122,6 +122,32 @@ fn phrases_in_two_languages_whole_and_live() {
 }
 
 #[test]
+fn the_clips_of_the_browser_say_what_their_list_says() {
+    let Some(models) = std::env::var_os("VOICE_MODELS").map(PathBuf::from) else {
+        return;
+    };
+    let browser = Path::new(env!("CARGO_MANIFEST_DIR")).join("../browser");
+    let list: serde_json::Value = serde_json::from_slice(&std::fs::read(browser.join("clips.json")).unwrap()).unwrap();
+    for c in list.as_array().unwrap() {
+        let (model, language) = (c["model"].as_str().unwrap(), c["language"].as_str().unwrap());
+        let file = format!("{model}.tzf");
+        if !models.join(&file).is_file() {
+            continue;
+        }
+        let one = std::env::temp_dir().join(format!("voice-only-{model}-{}", std::process::id()));
+        std::fs::create_dir_all(&one).unwrap();
+        for f in ["silero_vad.onnx", "tinylid.bin", &file] {
+            std::os::unix::fs::symlink(std::fs::canonicalize(models.join(f)).unwrap(), one.join(f)).unwrap();
+        }
+        let s = Server::start("clips", &["--models", one.to_str().unwrap()]).unwrap();
+        let sound = std::fs::read(browser.join(format!("clips/{model}.s16"))).unwrap();
+        let r = s.hear(Start { language: Some(language.into()), ..Start::default() }, &sound);
+        std::fs::remove_dir_all(&one).unwrap();
+        assert_eq!(done(&r).0, c["text"].as_str().unwrap(), "{model}");
+    }
+}
+
+#[test]
 fn telephone_sound() {
     let Some(s) = Server::start("phone", &[]) else {
         return;
