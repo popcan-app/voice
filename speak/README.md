@@ -2,9 +2,10 @@
 
 Text in, speech out, piece by piece, on a unix socket. One process, one voice in memory, no network.
 
-    speak --socket /run/speak/speak.sock --voices /voices [--threads 4] [--steps 8] [--idle 300]
-          [--runtime lib/libonnxruntime.so] [--espeak espeak-ng-data]
+    speak --socket /run/voice/speak.sock --voices /models --share share/voice [--threads 4] [--steps 8] [--idle 300]
 
+`--socket -` takes a listening socket from the standard input. `--share` is a folder with `libonnxruntime.so`,
+`espeak-ng-data` and `sounds`.
 `--steps` is how often Supertonic refines the sound: 5 is about a third quicker than 8.
 It ends by itself after `--idle` seconds without a request (0: never).
 
@@ -19,27 +20,17 @@ A voice is a card `<id>.voice.json` in the voices folder:
 `model` of Supertonic is a folder with its four networks, `tts.json`, `unicode_indexer.json` and the style files.
 Cards are read at every request, so a voice can be added or removed while the program runs.
 
+A file in `sounds` belongs to the program and lies in its own folder, not beside the voices.
+
 ## Protocol
 
-The client sends one line of JSON:
-
-    {"text": "...", "voice": "", "language": "", "prefer": ["ru", "en"], "speed": 1.0}
-
-`voice` wins over `language`; with neither the language is found in the text, and `prefer` decides when it is unsure.
-`{"list": true}` lists the voices.
-
-The answer is one line, `{"language": "ru", "voice": "...", "rate": 44100}` or `{"error": "..."}`, then pieces of
-sound: a length in bytes (u32, little endian) and that many bytes of 16 bit mono PCM. A length of 0 ends the sound; one
-more line follows, `{}` or `{"error": "..."}`. A client that hangs up stops the work.
-
-Errors a caller should know: `no voice for this language`, `no such voice`, `busy`, `the text is too long`.
-
-Limits: 8000 characters, 64 KiB a request, 8 requests at a time, 15 minutes of sound, 10 s to send, 30 s to read.
+`docs/PROTOCOL.md` in the folder above.
 
 ## Build
 
-`cargo build --release --features espeak` needs `ESPEAK_DIR` with `libespeak-ng.a` and `libucd.a`, built from the
-eSpeak NG commit and patches in Piper's `libpiper/CMakeLists.txt`. Without the feature Supertonic, Chinese, Xhosa,
+`cargo build --release --features espeak` needs `ESPEAK_DIR` with `libespeak-ng.a` and `libucd.a`. `scripts/espeak.sh` in
+the folder above builds them from the pinned commit of eSpeak NG and `espeak/letters.patch`, the corrections to its rules
+that Piper's `libpiper/CMakeLists.txt` makes. Without the feature Supertonic, Chinese, Xhosa,
 Sesotho and Setswana still work. ONNX Runtime 1.22 or newer is loaded at start.
 
 ## Licence

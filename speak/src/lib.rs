@@ -12,7 +12,23 @@ pub mod words;
 pub mod espeak;
 pub mod supertonic;
 
-pub type Result<T> = std::result::Result<T, String>;
+#[derive(Clone, Debug, PartialEq)]
+pub struct Fail {
+    pub code: &'static str,
+    pub message: String,
+}
+
+pub fn fail(code: &'static str, message: impl Into<String>) -> Fail {
+    Fail { code, message: message.into() }
+}
+
+impl<T: Into<String>> From<T> for Fail {
+    fn from(message: T) -> Self {
+        fail("internal", message)
+    }
+}
+
+pub type Result<T> = std::result::Result<T, Fail>;
 
 pub trait Engine: Send {
     fn rate(&self) -> u32;

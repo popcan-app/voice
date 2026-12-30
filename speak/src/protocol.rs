@@ -1,4 +1,4 @@
-use crate::Result;
+use crate::{fail, Fail, Result};
 use serde::{Deserialize, Serialize};
 use std::io::{Read, Write};
 use std::time::{Duration, Instant};
@@ -33,6 +33,8 @@ pub struct Head {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub voice: Option<String>,
@@ -40,8 +42,18 @@ pub struct Head {
     pub rate: Option<u32>,
 }
 
+impl From<Fail> for Head {
+    fn from(f: Fail) -> Self {
+        Self { error: Some(f.code.into()), message: Some(f.message), ..Self::default() }
+    }
+}
+
 pub fn read_request(from: &mut dyn Read) -> Result<Request> {
     read_within(from, LONGEST_WAIT)
+}
+
+fn late() -> Fail {
+    fail("timeout", "the request did not arrive in time")
 }
 
 fn read_within(from: &mut dyn Read, longest: Duration) -> Result<Request> {
@@ -50,11 +62,11 @@ fn read_within(from: &mut dyn Read, longest: Duration) -> Result<Request> {
     let start = Instant::now();
     loop {
         if start.elapsed() > longest {
-            return Err("the request did not arrive in time".into());
+            return Err(late());
         }
-        let n = from.read(&mut buf).map_err(|_| "the request did not arrive in time".to_string())?;
+        let n = from.read(&mut buf).map_err(|_| late())?;
         if n == 0 {
-            return Err("the request has no end".into());
+            return Err(fail("request", "the request has no end"));
         }
         if let Some(at) = buf[..n].iter().position(|b| *b == b'\n') {
             line.extend_from_slice(&buf[..at]);
@@ -62,18 +74,18 @@ fn read_within(from: &mut dyn Read, longest: Duration) -> Result<Request> {
         }
         line.extend_from_slice(&buf[..n]);
         if line.len() as u64 > LONGEST_REQUEST {
-            return Err("the request is too long".into());
+            return Err(fail("request", "the request is too long"));
         }
     }
-    let r: Request = serde_json::from_slice(&line).map_err(|_| "the request is not understood".to_string())?;
+    let r: Request = serde_json::from_slice(&line).map_err(|_| fail("request", "the request is not understood"))?;
     if r.text.chars().count() > LONGEST_TEXT {
-        return Err("the text is too long".into());
+        return Err(fail("length", "the text is too long"));
     }
     if !(0.5..=2.0).contains(&r.speed) {
-        return Err("the speed must be from 0.5 to 2".into());
+        return Err(fail("request", "the speed must be from 0.5 to 2"));
     }
     if !r.list && r.text.trim().is_empty() {
-        return Err("there is no text".into());
+        return Err(fail("empty", "there is no text"));
     }
     Ok(r)
 }
@@ -96,9 +108,9 @@ pub fn write_sound(to: &mut dyn Write, samples: &[f32]) -> std::io::Result<()> {
     to.write_all(&out)
 }
 
-pub fn write_end(to: &mut dyn Write, error: Option<&str>) -> std::io::Result<()> {
+pub fn write_end(to: &mut dyn Write, error: Option<Fail>) -> std::io::Result<()> {
     to.write_all(&0u32.to_le_bytes())?;
-    write_head(to, &Head { error: error.map(Into::into), ..Head::default() })
+    write_head(to, &error.map(Head::from).unwrap_or_default())
 }
 
 #[cfg(test)]

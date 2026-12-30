@@ -47,7 +47,7 @@ pub fn list(root: &Path) -> Result<Vec<Voice>> {
         };
         match read(root, id) {
             Ok(v) => out.push(v),
-            Err(e) => eprintln!("speak: voice {id:?} left out: {e}"),
+            Err(e) => eprintln!("speak: voice {id:?} left out: {}", e.message),
         }
     }
     out.sort_by(|a, b| a.id.cmp(&b.id));

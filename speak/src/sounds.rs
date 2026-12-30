@@ -88,7 +88,7 @@ fn chinese_number(digits: &str) -> String {
             }
             out.push_str(["", "十", "百", "千"][left % 4]);
         }
-        if left % 4 == 0 {
+        if left.is_multiple_of(4) {
             if group {
                 out.push_str(["", "万", "亿"][left / 4]);
             }

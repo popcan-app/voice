@@ -27,8 +27,8 @@ pub struct Vits {
     rate: u32,
 }
 
-fn fail(e: impl std::fmt::Display) -> String {
-    format!("engine: {e}")
+fn fail(e: impl std::fmt::Display) -> crate::Fail {
+    format!("engine: {e}").into()
 }
 
 #[cfg(feature = "espeak")]
@@ -61,15 +61,15 @@ pub fn tokens(sounds: &str, clusters: &[String]) -> Vec<String> {
 }
 
 impl Vits {
-    pub fn load(environment: &Environment, voice: &Voice, espeak: &Path, threads: usize) -> Result<Self> {
+    pub fn load(environment: &Environment, voice: &Voice, share: &Path, threads: usize) -> Result<Self> {
         let raw = std::fs::read(voice.root.join(format!("{}.json", voice.card.model))).map_err(fail)?;
         let json: Value = serde_json::from_slice(&raw).map_err(fail)?;
-        let sounds = || std::fs::read_to_string(voice.root.join(&voice.card.sounds)).map_err(fail);
+        let sounds = || std::fs::read_to_string(share.join("sounds").join(&voice.card.sounds)).map_err(fail);
         let reader = match json["phoneme_type"].as_str().unwrap_or("espeak") {
             "pinyin" => Reader::Pinyin(Pinyin::read(&sounds()?)),
             "rules" => Reader::Rules(Rules::read(&sounds()?)?),
-            "espeak" => espeak_reader(&json, espeak)?,
-            kind => return Err(format!("this voice needs {kind}, which is not built in")),
+            "espeak" => espeak_reader(&json, &share.join("espeak-ng-data"))?,
+            kind => return Err(format!("this voice needs {kind}, which is not built in").into()),
         };
         let speakers = json["num_speakers"].as_u64().unwrap_or(1);
         if voice.card.speaker < 0 || voice.card.speaker as u64 >= speakers.max(1) {

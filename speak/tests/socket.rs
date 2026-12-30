@@ -107,7 +107,7 @@ fn speaks_and_finds_the_voice() {
     let (head, ..) = p.ask("{\"text\":\"Откройте Settings\"}\n");
     assert_eq!(head.language.as_deref(), Some("ru"));
     let (head, ..) = p.ask("{\"text\":\"สวัสดีครับ\"}\n");
-    assert_eq!(head.error.as_deref(), Some("no voice for this language"));
+    assert_eq!(head.error.as_deref(), Some("language"));
     let (head, ..) = p.ask("{\"text\":\"x\",\"language\":\"en-US\"}\n");
     assert_eq!(head.voice.as_deref(), Some("anna"));
 }
@@ -125,12 +125,13 @@ fn keeps_one_voice_loaded() {
 fn reports_errors_and_lives_on() {
     let p = Place::new("errors", 0, limits());
     let (_, sound, end) = p.ask("{\"text\":\"Good. This will fail. Never.\"}\n");
-    assert_eq!((sound, end.unwrap().error.as_deref()), (50 + 150, Some("the voice failed")));
-    let mut rest = Vec::new();
-    p.open("{\"text\":\"panic\"}\n").read_to_end(&mut rest).unwrap();
+    assert_eq!((sound, end.unwrap().error.as_deref()), (50 + 150, Some("internal")));
+    let (_, _, end) = p.ask("{\"text\":\"panic\",\"voice\":\"anna\"}\n");
+    assert_eq!(end.unwrap().error.as_deref(), Some("internal"));
     assert_eq!(p.ask("{\"text\":\"Good.\"}\n").2, Some(Head::default()));
-    assert!(p.ask("nonsense\n").0.error.is_some());
-    assert_eq!(p.ask("{\"text\":\"x\",\"voice\":\"../x\"}\n").0.error.as_deref(), Some("no such voice"));
+    assert_eq!(p.ask("nonsense\n").0.error.as_deref(), Some("request"));
+    assert_eq!(p.ask("{\"text\":\" \"}\n").0.error.as_deref(), Some("empty"));
+    assert_eq!(p.ask("{\"text\":\"x\",\"voice\":\"../x\"}\n").0.error.as_deref(), Some("voice"));
 }
 
 #[test]
@@ -169,7 +170,7 @@ fn limits_the_length_of_the_sound() {
     let (_, sound, end) =
         p.ask("{\"text\":\"Good good. Good good. Good good. Good good. Good good.\",\"voice\":\"anna\"}\n");
     assert!(sound <= 1000, "{sound}");
-    assert_eq!(end.unwrap().error.as_deref(), Some("the sound is too long"));
+    assert_eq!(end.unwrap().error.as_deref(), Some("length"));
 }
 
 #[test]

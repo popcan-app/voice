@@ -35,13 +35,13 @@ pub struct Supertonic {
     steps: usize,
 }
 
-fn fail(e: impl std::fmt::Display) -> String {
-    format!("engine: {e}")
+fn fail(e: impl std::fmt::Display) -> crate::Fail {
+    format!("engine: {e}").into()
 }
 
 fn json(path: &Path) -> Result<Value> {
     let raw = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    serde_json::from_slice(&raw).map_err(|e| format!("{}: {e}", path.display()))
+    Ok(serde_json::from_slice(&raw).map_err(|e| format!("{}: {e}", path.display()))?)
 }
 
 fn style(v: &Value) -> Result<Style> {
@@ -167,7 +167,7 @@ impl Engine for Supertonic {
             d.first().copied().unwrap_or(0.0) / speed
         };
         if !(0.0..=LONGEST_SECONDS).contains(&seconds) {
-            return Err("the sentence is too long to speak".into());
+            return Err(crate::fail("length", "a sentence is too long to speak"));
         }
         let samples = (seconds * self.rate as f32) as usize;
         let frames = samples.div_ceil(self.chunk).max(1);

@@ -1,0 +1,126 @@
+diff --git a/dictsource/as_rules b/dictsource/as_rules
+index ec1114b..7160a05 100644
+--- a/dictsource/as_rules
++++ b/dictsource/as_rules
+@@ -8,6 +8,10 @@
+ // Y   vowel letters and vowel signs
+ 
+ .replace
++য়	য়
++ড়	ড়
++ঢ়	ঢ়
++র	ৰ
+  ০	0
+  ১	1
+  ২	2
+@@ -306,13 +310,13 @@
+         ক্ষ		k#k#V   // or [k#:] ?
+         ক্ষ (B	k#k#
+ 
+-.group ড়
+-       ড়		r.V     //  can be ড plus nukta
+-       ড় (B	r.
++.group ড়
++       ড়		r.V     //  can be ড plus nukta
++       ড় (B	r.
+ 
+-.group ঢ়
+-        ঢ়		hr.V	// can be ঢ plus nukta
+-        ঢ় (B	hr.
++.group ঢ়
++        ঢ়		hr.V	// can be ঢ plus nukta
++        ঢ় (B	hr.
+ 
+ .group য়
+         য়		jV
+diff --git a/dictsource/bn_rules b/dictsource/bn_rules
+index 6c5be9f..056a6d1 100644
+--- a/dictsource/bn_rules
++++ b/dictsource/bn_rules
+@@ -11,6 +11,9 @@
+ 
+ 
+ .replace
++য়	য়
++ড়	ড়
++ঢ়	ঢ়
+  ০	0
+  ১	1
+  ২	2
+@@ -289,7 +292,7 @@
+         য়       jV
+      _) য় (B    j    
+         য় (B        // used to separate 2 vowels
+-        য় (_    jo
++        য় (_    j
+ 
+         
+ .group য
+diff --git a/dictsource/or_rules b/dictsource/or_rules
+index 354ce92..d30a596 100644
+--- a/dictsource/or_rules
++++ b/dictsource/or_rules
+@@ -12,6 +12,7 @@
+ 
+ 
+ .replace
++ୱ	ଵ
+  ୦	0
+  ୧	1
+  ୨	2
+diff --git a/dictsource/uz_rules b/dictsource/uz_rules
+index 2e3ade6..d2c1b64 100644
+--- a/dictsource/uz_rules
++++ b/dictsource/uz_rules
+@@ -84,6 +84,7 @@
+ .group n
+     n    n
+     ng   N
++    ngʻ  nQ"
+ 
+ .group o
+     o    A
+diff --git a/phsource/ph_kyrgyz b/phsource/ph_kyrgyz
+index d46897d..a6eff49 100644
+--- a/phsource/ph_kyrgyz
++++ b/phsource/ph_kyrgyz
+@@ -326,7 +326,6 @@ endphoneme
+ 
+ 
+ phoneme N // si**ng**
+-  ipa N
+   vcd vel nas
+   Vowelout f1=3 f2=2300 300 400  f3=-200 80  len=40 rms=20 brk
+   lengthmod 8            // longer than 'n'
+@@ -451,7 +450,6 @@ phoneme ts
+ endphoneme
+ 
+ phoneme tS     // **ch**urch
+-  ipa tS
+   vls pla afr sib
+   voicingswitch dZ
+   lengthmod 2
+@@ -464,7 +462,6 @@ phoneme tS     // **ch**urch
+ endphoneme
+ 
+ phoneme dZ // **j**udge
+-  ipa dZ
+   vcd pla afr sib
+   voicingswitch tS
+   lengthmod 5
+@@ -652,7 +649,6 @@ endphoneme
+ 
+ 
+ phoneme S // **sh**op
+-  ipa S
+   vls pla frc sib
+   voicingswitch Z
+   lengthmod 3
+@@ -667,7 +663,6 @@ endphoneme
+ 
+ 
+ phoneme X
+-  ipa X
+   vls uvl frc
+   voicingswitch Q"
+   lengthmod 3

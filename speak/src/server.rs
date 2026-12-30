@@ -1,9 +1,10 @@
 use crate::protocol::{read_request, write_end, write_head, write_sound, Head, Request, LONGEST_REQUEST};
 use crate::voices::{list, Voice};
-use crate::{language, numbers, split, Engine, Loader, Result};
+use crate::{fail, language, numbers, split, Engine, Fail, Loader, Result};
 use std::io::Read;
 use std::net::Shutdown;
 use std::os::unix::net::{UnixListener, UnixStream};
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -61,7 +62,7 @@ pub fn serve(listener: UnixListener, root: PathBuf, loader: Box<dyn Loader>, lim
         let _ = stream.set_read_timeout(Some(shared.limits.read));
         let _ = stream.set_write_timeout(Some(shared.limits.write));
         if shared.open.load(Ordering::SeqCst) >= shared.limits.waiting {
-            let _ = write_head(&mut stream, &failure("busy"));
+            let _ = write_head(&mut stream, &Head::from(fail("busy", "too many at once")));
             part(&mut stream);
             continue;
         }
@@ -104,14 +105,13 @@ fn ready(listener: &UnixListener, shared: &Shared) -> Result<bool> {
     }
 }
 
-fn failure(e: &str) -> Head {
-    Head { error: Some(e.into()), ..Head::default() }
-}
-
 fn answer(mut stream: UnixStream, shared: &Shared) {
-    let outcome = read_request(&mut stream).and_then(|r| respond(&mut stream, shared, r));
+    let outcome =
+        catch_unwind(AssertUnwindSafe(|| read_request(&mut stream).and_then(|r| respond(&mut stream, shared, r))))
+            .unwrap_or_else(|_| Err("the request failed".into()));
     if let Err(e) = outcome {
-        let _ = write_head(&mut stream, &failure(&e));
+        eprintln!("speak: {}: {}", e.code, e.message);
+        let _ = write_head(&mut stream, &Head::from(e));
         part(&mut stream);
     }
 }
@@ -124,7 +124,7 @@ fn part(stream: &mut UnixStream) {
 
 pub fn pick(voices: &[Voice], r: &Request) -> Result<Voice> {
     if !r.voice.is_empty() {
-        return voices.iter().find(|v| v.id == r.voice).cloned().ok_or_else(|| "no such voice".into());
+        return voices.iter().find(|v| v.id == r.voice).cloned().ok_or_else(|| fail("voice", "no such voice"));
     }
     let wanted = if r.language.is_empty() {
         let installed: Vec<String> = voices.iter().map(|v| v.card.language.clone()).collect();
@@ -134,7 +134,7 @@ pub fn pick(voices: &[Voice], r: &Request) -> Result<Voice> {
     };
     wanted
         .and_then(|l| voices.iter().find(|v| v.card.language == l).cloned())
-        .ok_or_else(|| "no voice for this language".into())
+        .ok_or_else(|| fail("language", "no voice for this language"))
 }
 
 fn respond(stream: &mut UnixStream, shared: &Shared, r: Request) -> Result<()> {
@@ -144,7 +144,7 @@ fn respond(stream: &mut UnixStream, shared: &Shared, r: Request) -> Result<()> {
             .iter()
             .map(|v| serde_json::json!({"voice": v.id, "language": v.card.language, "name": v.card.name}))
             .collect();
-        return write_head(stream, &serde_json::json!({ "voices": all })).map_err(|e| e.to_string());
+        return Ok(write_head(stream, &serde_json::json!({ "voices": all })).map_err(|e| e.to_string())?);
     }
     let voice = pick(&voices, &r)?;
     let mut slot = shared.engine.lock().unwrap_or_else(|e| {
@@ -158,26 +158,33 @@ fn respond(stream: &mut UnixStream, shared: &Shared, r: Request) -> Result<()> {
     }
     let engine = match slot.take() {
         Some(l) => l.engine,
-        None => shared.loader.load(&voice)?,
+        None => shared.loader.load(&voice).map_err(|e| fail("model", e.message))?,
     };
     *slot = Some(Loaded { id: voice.id.clone(), engine });
     let engine = &mut slot.as_mut().ok_or("no engine")?.engine;
     let rate = engine.rate();
-    let head =
-        Head { language: Some(voice.card.language.clone()), voice: Some(voice.id), rate: Some(rate), error: None };
+    let head = Head {
+        language: Some(voice.card.language.clone()),
+        voice: Some(voice.id),
+        rate: Some(rate),
+        ..Head::default()
+    };
     if write_head(stream, &head).is_err() {
         return Ok(());
     }
     let most = (shared.limits.seconds * rate as f32) as usize;
     let (mut sent, mut gone, mut full) = (0usize, false, false);
-    let mut trouble = None;
+    let mut trouble: Option<Fail> = None;
     for s in split::sentences(&numbers::spell(&r.text, &voice.card.language)) {
-        let done = engine.say(&s, r.speed, &mut |samples| {
-            full = sent + samples.len() > most;
-            gone = !full && write_sound(stream, samples).is_err();
-            sent += samples.len();
-            !full && !gone
-        });
+        let done = catch_unwind(AssertUnwindSafe(|| {
+            engine.say(&s, r.speed, &mut |samples| {
+                full = sent + samples.len() > most;
+                gone = !full && write_sound(stream, samples).is_err();
+                sent += samples.len();
+                !full && !gone
+            })
+        }))
+        .unwrap_or_else(|_| Err("the voice failed".into()));
         if let Err(e) = done {
             trouble = Some(e);
         }
@@ -185,7 +192,7 @@ fn respond(stream: &mut UnixStream, shared: &Shared, r: Request) -> Result<()> {
             return Ok(());
         }
         if full {
-            trouble = Some("the sound is too long".into());
+            trouble = Some(fail("length", "the sound is too long"));
         }
         if trouble.is_some() {
             break;
@@ -196,6 +203,12 @@ fn respond(stream: &mut UnixStream, shared: &Shared, r: Request) -> Result<()> {
             return Ok(());
         }
     }
-    let _ = write_end(stream, trouble.as_deref());
+    if let Some(e) = &trouble {
+        eprintln!("speak: {}: {}", e.code, e.message);
+    }
+    if trouble.as_ref().is_some_and(|e| e.code == "internal") {
+        *slot = None;
+    }
+    let _ = write_end(stream, trouble);
     Ok(())
 }
