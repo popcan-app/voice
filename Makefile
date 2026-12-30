@@ -3,7 +3,7 @@ FORMULA_DIR ?= ../formula
 .PHONY: check test browser browsers speak vendor licences list-check list image trial source formula
 
 check: vendor licences list-check formula speak
-	cargo fmt --all --check
+	cargo fmt --check -p voice-recognize -p voice -p voice-browser
 	cargo clippy --all-targets --locked -- -D warnings
 	$(MAKE) test browser
 

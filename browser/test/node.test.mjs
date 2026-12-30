@@ -65,7 +65,7 @@ for (const program of list.programs) {
       if (got.text !== c.text) wrong.push({ model: c.model, native: c.text, browser: got.text })
     })
     assert.deepEqual(wrong, [])
-    t.diagnostic(`${some.length} of ${list.clips.length} clips, the models of the others are not here`)
+    t.diagnostic(`${some.length} of the ${list.clips.length} clips, those whose model is in VOICE_MODELS`)
   })
 }
 
