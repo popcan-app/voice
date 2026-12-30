@@ -265,9 +265,17 @@ Thank you for sharing the tools of the trade.
 
 - **Link:** https://huggingface.co/datasets/google/fleurs
 - **Licence:** CC BY 4.0
-- **We use it for:** measuring every language. The two recordings in `recognize/tests/sound` come from it, converted to raw samples and otherwise unchanged.
+- **We use it for:** measuring every language. The two recordings in `recognize/tests/sound` come from it, and 36 of the 38 in `browser/clips`, with which a browser finds out whether it is fast enough. They were converted to raw samples and are otherwise unchanged. `browser/clips.json` names each one.
 
 Thank you to the authors, and to everybody who sat down and read the sentences aloud.
+
+### Common Voice, by Mozilla and its volunteers
+
+- **Links:** https://commonvoice.mozilla.org, read from the copy at https://huggingface.co/datasets/fsicoli/common_voice_17_0
+- **Licence:** CC0-1.0
+- **We use it for:** the clips in Turkmen and Tatar in `browser/clips`, two languages FLEURS does not have. Converted to raw samples and otherwise unchanged. We do not know who speaks and nobody should try to find out.
+
+Thank you to everybody who gave a sentence, and to those who listened to it.
 
 ### The sounds that are not speech
 

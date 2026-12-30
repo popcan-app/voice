@@ -1,6 +1,6 @@
 FORMULA_DIR ?= ../formula
 
-.PHONY: check test browser speak vendor licences list-check list image trial source formula
+.PHONY: check test browser browsers speak vendor licences list-check list image trial source formula
 
 check: vendor licences list-check formula speak
 	cargo fmt --all --check
@@ -16,6 +16,9 @@ browser:
 	RUSTFLAGS="-C target-feature=+simd128" cargo clippy -p voice-browser --target wasm32-unknown-unknown --locked -- -D warnings
 	sh scripts/browser.sh dist/browser
 	BROWSER_FILES="$(CURDIR)/dist/browser" node --test browser/test/node.test.mjs
+
+browsers:
+	sh scripts/browsers.sh dist/browser "$(MODELS)"
 
 speak:
 	cd speak && cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked

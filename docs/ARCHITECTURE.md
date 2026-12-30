@@ -8,6 +8,8 @@
 | `voice-recognize` | `recognize/` | Sound in, words out, with the engine in `vendor/tinyasr` |
 | `speak` | `speak/` | Text in, sound out. Links eSpeak NG and loads ONNX Runtime |
 
+`browser/` builds the recognition once more, as WebAssembly for a page that wants to hear by itself ([BROWSER.md](BROWSER.md)). It is not a program of the container: the files only lie in the image, beside `languages.json`.
+
 `voice` knows the others only as files to start. `voice-recognize` and `voice` are static binaries; `speak` needs the C library of the base image.
 
 ## Data flow
@@ -20,8 +22,11 @@
 
 - The two sockets. Their permissions are the only access control. Every limit is in [PROTOCOL.md](PROTOCOL.md).
 - The folder of the models. It is mounted read-only. The client compares checksums before it puts a file there.
+- The worker in a browser. It gets program, models and sound from its page, which compares the checksums. It fetches nothing itself.
 - The container has no network, no writable root and no capabilities.
 
 ## Lists
 
 `models/*.json` and `samples/` give `languages.json` (`scripts/languages.py`), checked against `languages.schema.json`. Samples and licence texts of models are files of the release `v<version>`, copies of the models those of the release `models-1`.
+
+`browser.json` is written when the image is built (`scripts/browser.py`), because it has the checksums of the programs built there. Two builds of one commit give the same bytes; the release compares those made on x86-64 and on arm64.

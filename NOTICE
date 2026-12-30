@@ -19,17 +19,22 @@ In this repository:
     unmodified, by dkaraush
   recognize/tests/sound        CC-BY-4.0    https://huggingface.co/datasets/google/fleurs
     two recordings of FLEURS by Google, converted to raw samples
+  browser/clips                CC-BY-4.0    https://huggingface.co/datasets/google/fleurs
+    36 recordings of FLEURS by Google, converted to raw samples
+                               CC0-1.0      https://commonvoice.mozilla.org
+    tk.s16 and tt-ba.s16, of Common Voice, converted to raw samples
   samples/                     that of each voice, named in languages.json
     machine speech made with speak; AUTHORS.md names the people behind the voices
 
-The programs voice and voice-recognize also contain the crates, the Rust standard
-library and musl, listed with their licence texts in THIRD-PARTY; speak contains
+The programs voice and voice-recognize and the WebAssembly programs hear-*.wasm also contain the crates, the Rust standard
+library and (not in WebAssembly) musl, listed with their licence texts in THIRD-PARTY; speak contains
 those in speak/THIRD-PARTY.
 
 The image ghcr.io/popcan-app/voice and the archives voice-linux-*.tar.gz also contain:
 
   ONNX Runtime 1.22.0          MIT          https://github.com/microsoft/onnxruntime
     unmodified release build, loaded by speak when it starts
+  the clips above, in share/voice/browser and as clip-*.s16 of a release
   eSpeak NG data               GPL-3.0-or-later  https://github.com/espeak-ng/espeak-ng
     with speak/espeak/letters.patch
 
